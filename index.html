@@ -6,8 +6,10 @@
   <title>Caelestia Mods by ItsXyzzy</title>
   <meta name="description" content="Mods for Caelestia, the Quickshell desktop shell for Hyprland: a Notes tab, a battery popout, an hourly weather forecast and a reworked Performance tab.">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1a6b51" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#8ad6b6" media="(prefers-color-scheme: dark)">
   <script>
-    // Set the theme before first paint so there is no flash.
+    // Set the theme before the page renders
     (function () {
       var t = localStorage.getItem('theme');
       if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
