@@ -158,20 +158,20 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const links = new Map([...document.querySelectorAll('.app-bar-links a')].map(a => [a.hash.slice(1), a]));
+  // App bar links (wide screens) and the bottom navigation bar (phones)
+  const navLinks = [...document.querySelectorAll('.app-bar-links a, .nav-bar a')];
+  const setActive = id => navLinks.forEach(a => {
+    const on = a.hash.slice(1) === id;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  });
   const sectionIO = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      const link = links.get(e.target.id);
-      if (link && e.isIntersecting) {
-        links.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-      }
-    });
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
   }, { rootMargin: '-45% 0px -50% 0px' });
   // Clear the highlight once the hero is back in the middle of the screen
   const firstMod = document.querySelector('.mod');
   addEventListener('scroll', () => {
-    if (firstMod.getBoundingClientRect().top > innerHeight * 0.5) links.forEach(l => l.classList.remove('active'));
+    if (firstMod.getBoundingClientRect().top > innerHeight * 0.5) setActive(null);
   }, { passive: true });
   document.querySelectorAll('.mod').forEach(m => sectionIO.observe(m));
 
