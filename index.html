@@ -69,20 +69,30 @@
         </ul>
       </div>
 
-      <div class="hero-art reveal" style="--i:2" aria-hidden="true">
-        <span class="orb orb-a"><svg viewBox="0 0 100 100"><path data-shape="sunny" data-size="100"/></svg></span>
-        <span class="orb orb-b"><svg viewBox="0 0 100 100"><path data-shape="clover4" data-size="100"/></svg></span>
-        <span class="orb orb-c"><svg viewBox="0 0 100 100"><path data-shape="cookie6" data-size="100"/></svg></span>
-        <button class="morph" id="hero-morph" type="button" tabindex="-1" title="Tap to change shape">
+      <div class="hero-art reveal" style="--i:2">
+        <span class="orb orb-a" aria-hidden="true"><svg viewBox="0 0 100 100"><path data-shape="sunny" data-size="100"/></svg></span>
+        <span class="orb orb-b" aria-hidden="true"><svg viewBox="0 0 100 100"><path data-shape="clover4" data-size="100"/></svg></span>
+        <span class="orb orb-c" aria-hidden="true"><svg viewBox="0 0 100 100"><path data-shape="cookie6" data-size="100"/></svg></span>
+        <!-- Each slide is one mod; the morph swaps to the next on every shape change -->
+        <button class="morph" id="hero-morph" type="button" tabindex="-1" aria-hidden="true" title="Next mod">
           <svg viewBox="0 0 1 1" preserveAspectRatio="none">
             <defs><clipPath id="morph-clip" clipPathUnits="userSpaceOnUse"><path id="morph-path"/></clipPath></defs>
             <g clip-path="url(#morph-clip)">
               <rect width="1" height="1" class="morph-bg"/>
-              <image href="assets/screenshots/full-perf-1.webp" x="-0.43" y="0" width="1.8" height="1.124" preserveAspectRatio="none"/>
+              <g class="hero-slide is-on"><rect width="1" height="1" fill="#2b3a3c"/><image href="assets/screenshots/perf-overview.webp" x="0.02" y="0.1" width="1.58" height="0.8" preserveAspectRatio="xMinYMid meet"/></g>
+              <image class="hero-slide" href="assets/screenshots/notes-edit.webp" width="1" height="1" preserveAspectRatio="xMidYMin slice"/>
+              <image class="hero-slide" href="assets/screenshots/weather.webp" width="1" height="1" preserveAspectRatio="xMidYMin slice"/>
+              <g class="hero-slide"><rect width="1" height="1" fill="#283034"/><image href="assets/screenshots/battery-green.webp" x="0.1" y="0.238" width="0.8" height="0.524"/></g>
             </g>
           </svg>
         </button>
-        <span class="hero-badge"><span class="msr" aria-hidden="true">new_releases</span>Performance Tab v1.3.0</span>
+        <span class="hero-badge" aria-hidden="true"><span class="msr" id="hero-badge-icon">new_releases</span><span id="hero-badge-text">Performance Tab v1.3.0</span></span>
+        <div class="hero-dots" role="group" aria-label="Hero screenshot">
+          <button type="button" class="hero-dot" aria-pressed="true" aria-label="Performance Tab" data-icon="new_releases" data-label="Performance Tab v1.3.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Notes Tab" data-icon="sticky_note_2" data-label="Notes Tab"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Hourly Weather" data-icon="partly_cloudy_day" data-label="Hourly Weather"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Battery Popout" data-icon="battery_charging_80" data-label="Battery Popout"></button>
+        </div>
       </div>
     </section>
 

@@ -54,11 +54,29 @@
       const r = a.map((x, i) => x + (b[i] - x) * p);
       morphPath.setAttribute('d', pathFrom(r, 1, rot - Math.PI / 2));
     };
-    const next = () => {
+    // Mod slides: each morph also moves to the next mod's screenshot
+    const slides = [...document.querySelectorAll('.hero-slide')];
+    const dots = [...document.querySelectorAll('.hero-dot')];
+    const badgeIcon = document.getElementById('hero-badge-icon');
+    const badgeText = document.getElementById('hero-badge-text');
+    let slide = 0;
+    const show = i => {
+      slide = i;
+      slides.forEach((s, j) => s.classList.toggle('is-on', j === i));
+      dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === i)));
+      badgeIcon.textContent = dots[i].dataset.icon;
+      badgeText.textContent = dots[i].dataset.label;
+    };
+
+    const next = (target = (slide + 1) % slides.length) => {
       from = to; to = (to + 1) % cycle.length;
       p = 0; v = 0;
       rotTarget += Math.PI / 4; // a quarter-turn-ish spin with each morph
+      show(target);
     };
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+      if (i !== slide) { next(i); settledAt = 0; }
+    }));
     const tick = now => {
       const dt = Math.min((now - (last || now)) / 1000, 1 / 30);
       last = now;
@@ -72,7 +90,7 @@
         const settled = Math.abs(p - 1) < 0.0005 && Math.abs(v) < 0.0005;
         if (settled) {
           if (!settledAt) settledAt = now;
-          else if (now - settledAt > HOLD && !reduceMotion.matches) { next(); settledAt = 0; }
+          else if (now - settledAt > HOLD && !reduceMotion.matches && !paused) { next(); settledAt = 0; }
         } else settledAt = 0;
         draw();
       }
@@ -81,6 +99,11 @@
     draw();
     requestAnimationFrame(tick);
     morphBtn.addEventListener('click', () => { next(); settledAt = 0; });
+    // Hovering or focusing the dots pauses the auto-advance
+    let paused = false;
+    const dotRow = document.querySelector('.hero-dots');
+    ['pointerenter', 'focusin'].forEach(e => dotRow.addEventListener(e, () => { paused = true; }));
+    ['pointerleave', 'focusout'].forEach(e => dotRow.addEventListener(e, () => { paused = false; settledAt = 0; }));
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(morphBtn);
   }
 
