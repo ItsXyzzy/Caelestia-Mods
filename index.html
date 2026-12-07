@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caelestia Mods by ItsXyzzy</title>
+  <meta name="description" content="Mods for Caelestia, the Quickshell desktop shell for Hyprland: a Notes tab, a battery popout, an hourly weather forecast and a reworked Performance tab.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@6..144,25..151,1..1000&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#mods">Skip to mods</a>
+
+  <header class="app-bar">
+    <a class="brand" href="#top" aria-label="Caelestia Mods, back to top">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg>
+      <span class="brand-text">Caelestia Mods</span>
+    </a>
+    <nav class="app-bar-links" aria-label="Mods">
+      <a href="#performance">Performance</a>
+      <a href="#notes">Notes</a>
+      <a href="#battery">Battery</a>
+      <a href="#weather">Weather</a>
+    </nav>
+    <div class="app-bar-actions">
+      <a class="icon-btn" href="https://github.com/ItsXyzzy" target="_blank" rel="noopener" aria-label="ItsXyzzy on GitHub" title="ItsXyzzy on GitHub">
+        <svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Toggle dark theme">
+        <span class="msr icon-sun" aria-hidden="true">light_mode</span>
+        <span class="msr icon-moon" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: the one hero moment on the page -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" style="--i:0">By ItsXyzzy · for Caelestia on Hyprland</p>
+        <h1 class="hero-title reveal" style="--i:1">Mods for <span class="hl">Caelestia</span></h1>
+        <p class="hero-lede reveal" style="--i:2">
+          Add-ons for the <a href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">Caelestia</a> Quickshell desktop:
+          a Notes tab, a battery popout that tells you how long you've got, an hourly weather forecast and a rebuilt Performance tab.
+        </p>
+        <div class="hero-actions reveal" style="--i:3">
+          <a class="btn btn-filled btn-m" href="#mods"><span class="msr" aria-hidden="true">arrow_downward</span>Browse the mods</a>
+          <a class="btn btn-outlined btn-m" href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">Caelestia shell<span class="msr" aria-hidden="true">open_in_new</span></a>
+        </div>
+        <ul class="chip-row reveal" style="--i:4" aria-label="Jump to a mod">
+          <li><a class="chip" href="#performance"><span class="msr" aria-hidden="true">speed</span>Performance Tab</a></li>
+          <li><a class="chip" href="#notes"><span class="msr" aria-hidden="true">sticky_note_2</span>Notes</a></li>
+          <li><a class="chip" href="#battery"><span class="msr" aria-hidden="true">battery_charging_80</span>Battery</a></li>
+          <li><a class="chip" href="#weather"><span class="msr" aria-hidden="true">partly_cloudy_day</span>Weather</a></li>
+        </ul>
+      </div>
+
+      <div class="hero-art reveal" style="--i:2" aria-hidden="true">
+        <span class="orb orb-a"><svg viewBox="0 0 100 100"><path data-shape="sunny" data-size="100"/></svg></span>
+        <span class="orb orb-b"><svg viewBox="0 0 100 100"><path data-shape="clover4" data-size="100"/></svg></span>
+        <span class="orb orb-c"><svg viewBox="0 0 100 100"><path data-shape="cookie6" data-size="100"/></svg></span>
+        <button class="morph" id="hero-morph" type="button" tabindex="-1" title="Tap to change shape">
+          <svg viewBox="0 0 1 1" preserveAspectRatio="none">
+            <defs><clipPath id="morph-clip" clipPathUnits="userSpaceOnUse"><path id="morph-path"/></clipPath></defs>
+            <g clip-path="url(#morph-clip)">
+              <rect width="1" height="1" class="morph-bg"/>
+              <image href="assets/screenshots/full-perf-1.webp" x="-0.43" y="0" width="1.8" height="1.124" preserveAspectRatio="none"/>
+            </g>
+          </svg>
+        </button>
+        <span class="hero-badge"><span class="msr" aria-hidden="true">new_releases</span>Performance Tab v1.3.0</span>
+      </div>
+    </section>
+
+    <div id="mods" class="mods">
+
+      <!-- Performance Tab (featured) -->
+      <article class="mod mod-featured reveal" id="performance" aria-labelledby="perf-title">
+        <div class="mod-media">
+          <div class="shot" style="--ar: 1170 / 592" data-group="perf">
+            <button class="shot-open" type="button" aria-label="Open full screenshot">
+              <img src="assets/screenshots/perf-overview.webp" data-full="assets/screenshots/full-perf-1.webp" data-view="overview" class="is-on" width="1170" height="592" alt="Performance tab in Overview mode: CPU and GPU cards with temperature rings and usage sparklines, storage, network graph with scale label, memory with swap, and a battery card showing power draw and health.">
+              <img src="assets/screenshots/perf-processes.webp" data-full="assets/screenshots/full-perf-2.webp" data-view="processes" width="1170" height="592" alt="Performance tab in Processes mode: the top five processes with CPU and memory bars, sort chips for CPU and Memory, and an end-process button on each row." loading="lazy">
+              <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
+            </button>
+          </div>
+          <div class="cbg" role="group" aria-label="Screenshot view">
+            <button type="button" class="cbg-btn" aria-pressed="true" data-target="overview">Overview</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="processes">Processes</button>
+          </div>
+        </div>
+
+        <div class="mod-body">
+          <div class="mod-tags">
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.3.0</span>
+            <span class="tag">Works on desktop and laptop</span>
+          </div>
+          <h2 class="mod-title" id="perf-title">Performance Tab</h2>
+          <p class="mod-desc">A rework of the dashboard's Performance tab, built to run on any machine. Anything your hardware doesn't report just hides.</p>
+
+
+          <div class="mod-actions">
+            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab/releases/tag/v1.3.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.3.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+          </div>
+        </div>
+
+        <ul class="features" aria-label="What's in v1.3.0">
+            <li class="feature reveal" style="--i:0">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">memory</span></span>
+              <div><h3>CPU and GPU cards</h3><p>Temperature ring, usage sparklines and cleaned-up hardware names.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:1">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">format_list_numbered</span></span>
+              <div><h3>Top processes</h3><p>An Overview/Processes toggle swaps the CPU/GPU cards for the top 5 processes, sorted by CPU or memory, with a confirm-to-end button.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:2">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">battery_charging_full</span></span>
+              <div><h3>Memory and battery</h3><p>Memory shows swap. Battery shows power draw, health and time to full.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:3">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">monitoring</span></span>
+              <div><h3>Network graph</h3><p>Has a scale label, and the graphs keep recording in the background.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:4">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">system_update_alt</span></span>
+              <div><h3>Patch-based installer</h3><p>Upgrades older versions in place.</p></div>
+            </li>
+          </ul>
+      </article>
+
+      <!-- Notes -->
+      <article class="mod reveal" id="notes" aria-labelledby="notes-title">
+        <div class="mod-media">
+          <div class="shot" style="--ar: 872 / 672" data-group="notes">
+            <button class="shot-open" type="button" aria-label="Open full screenshot">
+              <img src="assets/screenshots/notes-edit.webp" data-full="assets/screenshots/full-notes-1.webp" data-view="edit" class="is-on" width="872" height="672" alt="Notes tab in the Caelestia dashboard, editing a note in Markdown with a formatting toolbar." loading="lazy">
+              <img src="assets/screenshots/notes-preview.webp" data-full="assets/screenshots/full-notes-2.webp" data-view="preview" width="872" height="672" alt="The same note shown in Preview, with the Markdown rendered as bold, italic, bullet and numbered lists." loading="lazy">
+              <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
+            </button>
+          </div>
+          <div class="cbg" role="group" aria-label="Screenshot view">
+            <button type="button" class="cbg-btn" aria-pressed="true" data-target="edit">Editing</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="preview">Preview</button>
+          </div>
+        </div>
+        <div class="mod-body">
+          <div class="mod-tags"><span class="tag tag-tertiary"><span class="msr" aria-hidden="true">handshake</span>In the KDE fork</span></div>
+          <h2 class="mod-title" id="notes-title">Notes Tab</h2>
+          <p class="mod-desc">A notes section added to the dashboard. Write in Markdown with a formatting toolbar and keyboard shortcuts like Ctrl + B, then switch to Preview to see it rendered.</p>
+          <div class="mod-actions">
+            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Battery -->
+      <article class="mod mod-flip reveal" id="battery" aria-labelledby="battery-title">
+        <div class="mod-media">
+          <div class="shot" style="--ar: 470 / 300" data-group="battery">
+            <button class="shot-open" type="button" aria-label="Open full screenshot">
+              <img src="assets/screenshots/battery-green.webp" data-view="charging" class="is-on" width="467" height="306" alt="Battery popout while charging: the card turns green and shows 35%, full at 14:06." loading="lazy">
+              <img src="assets/screenshots/battery-until.webp" data-full="assets/screenshots/full-battery-1.webp" data-view="until" width="470" height="300" alt="Battery popout at 78% on battery, showing the time it will run out, until 6:20 PM, inside the card." loading="lazy">
+              <img src="assets/screenshots/battery-left.webp" data-full="assets/screenshots/full-battery-2.webp" data-view="left" width="470" height="300" alt="Battery popout at 77% showing 6h 5m left inside the card." loading="lazy">
+              <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
+            </button>
+          </div>
+          <div class="cbg" role="group" aria-label="Screenshot view">
+            <button type="button" class="cbg-btn" aria-pressed="true" data-target="charging">Charging</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="until">Time until</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="left">Time left</button>
+          </div>
+        </div>
+        <div class="mod-body">
+          <h2 class="mod-title" id="battery-title">Battery Popout</h2>
+          <p class="mod-desc">The battery popout turns green while charging and shows time left, or time until full, right inside the card.</p>
+          <ul class="opts" aria-label="Installer options">
+            <li><span class="msr" aria-hidden="true">schedule</span>12h or 24h clock</li>
+            <li><span class="msr" aria-hidden="true">timer</span>“Time left” or “time until”</li>
+          </ul>
+          <div class="mod-actions">
+            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/caelestia-material-battery" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Weather -->
+      <article class="mod reveal" id="weather" aria-labelledby="weather-title">
+        <div class="mod-media">
+          <div class="shot shot-tall" style="--ar: 872 / 1034" data-group="weather">
+            <button class="shot-open" type="button" aria-label="Open full screenshot">
+              <img src="assets/screenshots/weather.webp" data-full="assets/screenshots/full-weather-1.webp" class="is-on" width="872" height="1034" alt="Weather tab for Dublin with a one-line summary, Overcast now, rain from 15:00, high of 15°, above a collapsible hourly forecast card with a temperature graph and scroll arrows." loading="lazy">
+              <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="mod-body">
+          <h2 class="mod-title" id="weather-title">Hourly Weather</h2>
+          <p class="mod-desc">A collapsible hourly card with a temperature graph and arrows that scroll the strip, plus a one-line summary of the day at the top.</p>
+          <blockquote class="summary-demo"><span class="msr" aria-hidden="true">cloud</span>Overcast now, rain from 15:00, high of 15°.</blockquote>
+          <div class="mod-actions">
+            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <svg class="footer-mark" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="flower" data-size="100"/></svg>
+    <p>Made by <a href="https://github.com/ItsXyzzy" target="_blank" rel="noopener">ItsXyzzy</a> for <a href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">caelestia-dots/shell</a>.</p>
+    <a class="btn btn-text btn-s" href="#top"><span class="msr" aria-hidden="true">arrow_upward</span>Back to top</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Full screenshot">
+    <img alt="">
+    <button class="icon-btn icon-btn-filled lightbox-close" type="button" aria-label="Close" autofocus><span class="msr" aria-hidden="true">close</span></button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
