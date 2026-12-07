@@ -62,7 +62,7 @@
   --gap: 24px;               /* spacer between panes */
   --max: 1240px;             /* design decision */
 
-  --font: "Google Sans Flex", "Google Sans", system-ui, sans-serif;
+  --font: "Google Sans", system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -253,7 +253,7 @@ a.btn[href="#top"]:hover .msr { transform: translateY(-2px); }
 .brand-mark { width: 32px; height: 32px; fill: var(--primary); transition: transform var(--spatial-slow-d) var(--spatial-slow); }
 .brand:hover .brand-mark { transform: rotate(80deg) scale(1.08); }
 /* title large, emphasized */
-.brand-text { font-size: 1.375rem; line-height: 1.75rem; font-weight: 500; font-variation-settings: "wdth" 110; }
+.brand-text { font-size: 1.375rem; line-height: 1.75rem; font-weight: 500; }
 
 .app-bar-links { display: none; margin-left: auto; gap: 4px; }
 .app-bar-links a {
@@ -292,14 +292,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
 .hero-title {
   margin-top: 20px;
   font-size: 2.25rem; line-height: 2.75rem; font-weight: 500; letter-spacing: 0;
-  font-variation-settings: "wdth" 115, "opsz" 72;
 }
 @media (min-width: 600px) { .hero-title { font-size: 2.8125rem; line-height: 3.25rem; } }
-@media (min-width: 1200px) { .hero-title { font-size: 3.5625rem; line-height: 4rem; font-variation-settings: "wdth" 125, "opsz" 144; } }
+@media (min-width: 1200px) { .hero-title { font-size: 3.5625rem; line-height: 4rem; } }
 .hero-title .hl {
   color: var(--primary);
-  font-weight: 800;
-  font-variation-settings: "wdth" 151, "opsz" 144;
+  font-weight: 700;
   display: inline-block;
 }
 .hero-lede { margin-top: 16px; max-width: 34em; color: var(--on-surface-variant); }
@@ -450,10 +448,10 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
 .tag-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
 
 /* headline medium → headline large, emphasized */
-.mod-title { font-size: 1.75rem; line-height: 2.25rem; font-weight: 500; letter-spacing: 0; font-variation-settings: "wdth" 112, "opsz" 36; }
+.mod-title { font-size: 1.75rem; line-height: 2.25rem; font-weight: 500; letter-spacing: 0; }
 @media (min-width: 840px) { .mod-title { font-size: 2rem; line-height: 2.5rem; } }
 .mod-featured .mod-title { color: var(--primary); }
-@media (min-width: 840px) { .mod-featured .mod-title { font-size: 2.8125rem; line-height: 3.25rem; font-variation-settings: "wdth" 120, "opsz" 72; } } /* display medium emph. */
+@media (min-width: 840px) { .mod-featured .mod-title { font-size: 2.8125rem; line-height: 3.25rem; } } /* display medium emph. */
 .mod-desc { color: var(--on-surface-variant); max-width: 36em; }
 .mod-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 
