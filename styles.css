@@ -591,6 +591,80 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); overflow
 .summary-demo .msr { color: var(--tertiary); font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
 
 /* ==========================================================================
+   Ko-fi call to action: primary surface, morphing-shape art, steam
+   ========================================================================== */
+.cta {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; gap: 28px; justify-items: start;
+  margin: 0 0 32px; padding: 28px 24px 32px;
+  border-radius: var(--corner-xl);
+  background: var(--primary); color: var(--on-primary);
+}
+@media (min-width: 840px) {
+  .cta {
+    grid-template-columns: auto 1fr; align-items: center; gap: 48px;
+    margin-bottom: 48px; padding: 48px 56px; border-radius: var(--corner-xxl);
+  }
+}
+
+/* Big faint shapes drifting behind the content */
+.cta-deco { position: absolute; z-index: -1; fill: var(--on-primary); opacity: 0.07; pointer-events: none; }
+.cta-deco-a { width: 340px; right: -90px; top: -110px; animation: spin 40s linear infinite; }
+.cta-deco-b { width: 200px; right: 22%; bottom: -120px; opacity: 0.05; animation: spin 32s linear infinite reverse; }
+@media (max-width: 839px) { .cta-deco-b { display: none; } }
+
+/* Art: a cookie shape with a steaming cup */
+.cta-art { position: relative; display: grid; place-items: center; width: 112px; aspect-ratio: 1; }
+@media (min-width: 840px) { .cta-art { width: 184px; } }
+.cta-shape {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  fill: var(--primary-container);
+  animation: spin 24s linear infinite;
+}
+.cta-icon {
+  position: relative; color: var(--on-primary-container);
+  font-size: 48px; font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 48;
+  transition: transform var(--spatial-default-d) var(--spatial-default);
+}
+@media (min-width: 840px) { .cta-icon { font-size: 80px; } }
+.cta-orb {
+  position: absolute; width: 30%; right: -6%; bottom: -2%;
+  fill: var(--tertiary-container);
+  animation: bob 5s ease-in-out infinite;
+}
+.cta-steam {
+  position: absolute; left: 50%; top: 14%; transform: translateX(-46%);
+  display: flex; gap: 10%; width: 34%; height: 24%;
+}
+.cta-steam i {
+  flex: 1; border-radius: var(--corner-full);
+  background: var(--on-primary-container); opacity: 0;
+  animation: steam 2.4s var(--effects-slow) infinite;
+}
+.cta-steam i:nth-child(2) { animation-delay: 0.5s; }
+.cta-steam i:nth-child(3) { animation-delay: 1s; }
+@keyframes steam {
+  0%   { transform: translateY(40%) scaleY(0.4); opacity: 0; }
+  35%  { opacity: 0.45; }
+  100% { transform: translateY(-60%) scaleY(1); opacity: 0; }
+}
+.cta:hover .cta-icon { transform: rotate(-8deg) scale(1.06); }
+.cta:hover .cta-shape { animation-duration: 8s; }
+
+/* Copy: headline large → display small, emphasized */
+.cta-copy { display: grid; gap: 12px; justify-items: start; }
+.cta-title { font-size: 2rem; line-height: 2.5rem; font-weight: 700; letter-spacing: 0; }
+@media (min-width: 840px) { .cta-title { font-size: 2.8125rem; line-height: 3.25rem; } }
+.cta-text { max-width: 34em; opacity: 0.88; }
+@media (min-width: 840px) { .cta-text { font-size: 1.125rem; line-height: 1.75rem; } }
+.cta-actions { margin-top: 12px; }
+
+/* Button on a primary surface: inverted fill */
+.cta-btn { background: var(--on-primary); color: var(--primary); }
+.cta-btn .msr { font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24; }
+.cta .cta-btn:hover .msr { transform: scale(1.2); }  /* heart beats instead of the link nudge */
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .footer {
@@ -644,7 +718,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); overflow
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; }
   .js .reveal { transform: none; }
-  .btn, .icon-btn, .chip, .cbg-btn, .morph, .shot img, .feature-icon svg, .brand-mark, .theme-toggle .msr {
+  .btn, .icon-btn, .chip, .cbg-btn, .morph, .shot img, .cta-icon, .feature-icon svg, .brand-mark, .theme-toggle .msr {
     transition-property: opacity, background-color, color !important;
   }
   .shot img { transform: none !important; }
