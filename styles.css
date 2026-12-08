@@ -94,11 +94,10 @@
    Base
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-/* Clip sideways overflow (the spinning hero orbs) at the root. `clip` doesn't
-   create a scroll container, so the sticky app bar keeps working, and the
-   page can't be panned left and right on phones. */
-html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: hidden; }
-@supports (overflow-x: clip) { html { overflow-x: clip; } }
+/* No overflow on html/body: on mobile that turns the page into an inner
+   scroller, so the address bar never collapses and fixed bars jitter.
+   Sideways overflow is clipped on <main> instead. */
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {
   margin: 0;
   background: var(--surface);
@@ -234,10 +233,11 @@ a.btn[href="#top"]:hover .msr { transform: translateY(-2px); }
    Top app bar (small, 64dp). Takes surface-container on scroll.
    ========================================================================== */
 .app-bar {
-  position: sticky; top: 0; z-index: 50;
+  /* fixed, not sticky: stays put while the mobile address bar slides */
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   height: 64px;
   display: flex; align-items: center; gap: 12px;
-  padding: 0 calc(var(--margin) - 4px);
+  padding: 0 max(calc(var(--margin) - 4px), env(safe-area-inset-right)) 0 max(calc(var(--margin) - 4px), env(safe-area-inset-left));
   background: var(--surface);
   transition: background-color var(--effects-slow-d) var(--effects-slow);
 }
@@ -267,55 +267,60 @@ a.btn[href="#top"]:hover .msr { transform: translateY(-2px); }
 }
 
 /* ==========================================================================
-   Navigation bar (compact + medium only): fixed to the bottom, 80dp,
-   64×32dp active indicator, 12dp label. Replaces the app bar links.
+   Floating navigation pill (compact + medium only). Icons only; the active
+   mod's item grows a filled pill with its label (Expressive spring).
    ========================================================================== */
 .nav-bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  display: flex; justify-content: space-around;
-  padding: 0 8px env(safe-area-inset-bottom);
-  background: var(--surface-container);
-  box-shadow: 0 -1px 0 var(--outline-variant);
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
+  display: flex; gap: 4px; padding: 8px;
+  border-radius: var(--corner-full);
+  background: var(--surface-container-high);
+  /* elevation level 3 */
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+  transform: translateX(-50%);
+  animation: nav-in var(--spatial-slow-d) var(--spatial-slow) 300ms both;
 }
+@keyframes nav-in { from { transform: translate(-50%, calc(100% + 32px)); } }
 .nav-bar a {
-  flex: 1 1 0; min-width: 0; height: 80px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center;
+  height: 48px; padding: 0 12px; border-radius: var(--corner-full);
   color: var(--on-surface-variant); text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  /* label medium */
-  font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.04167em; font-weight: 500;
-  transition: color var(--effects-default-d) var(--effects-default);
-}
-.nav-ind {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: grid; place-items: center; width: 64px; height: 32px; border-radius: var(--corner-full);
-}
-.nav-ind::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: var(--secondary-container);
-  transform: scaleX(0.3); opacity: 0;
+  /* label large */
+  font-size: 0.875rem; line-height: 1.25rem; letter-spacing: 0.00714em; font-weight: 700;
   transition:
-    transform var(--spatial-fast-d) var(--spatial-fast),
-    opacity var(--effects-fast-d) var(--effects-fast);
+    background-color var(--effects-default-d) var(--effects-default),
+    color var(--effects-default-d) var(--effects-default),
+    padding var(--spatial-default-d) var(--spatial-default);
 }
-.nav-ind::after {
+.nav-bar a::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: currentColor; opacity: 0;
+  background: currentColor; opacity: 0; pointer-events: none;
   transition: opacity var(--effects-default-d) var(--effects-default);
 }
-.nav-bar a:hover .nav-ind::after { opacity: 0.08; }
-.nav-bar a:focus-visible { outline: none; }
-.nav-bar a:focus-visible .nav-ind { outline: 3px solid var(--secondary); outline-offset: 2px; }
-.nav-bar a:active .nav-ind::after { opacity: 0.10; }
-.nav-bar .msr { transition: font-variation-settings var(--effects-default-d) var(--effects-default); }
-.nav-bar a.active { color: var(--on-surface); font-weight: 700; }
-.nav-bar a.active .nav-ind { color: var(--on-secondary-container); }
-.nav-bar a.active .nav-ind::before { transform: none; opacity: 1; }
-.nav-bar a.active .msr { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
-.nav-bar span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-bar a:hover::before { opacity: 0.08; }
+.nav-bar a:active::before { opacity: 0.10; }
+.nav-bar .msr {
+  transition:
+    font-variation-settings var(--effects-default-d) var(--effects-default),
+    transform var(--spatial-fast-d) var(--spatial-fast);
+}
+.nav-bar a:active .msr { transform: scale(0.88); }
+.nav-label {
+  display: inline-block; overflow: hidden; white-space: nowrap;
+  max-width: 0; margin-left: 0; opacity: 0;
+  transition:
+    max-width var(--spatial-default-d) var(--spatial-default),
+    margin-left var(--spatial-default-d) var(--spatial-default),
+    opacity var(--effects-default-d) var(--effects-default);
+}
+.nav-bar a.active { padding: 0 16px 0 14px; background: var(--secondary-container); color: var(--on-secondary-container); }
+.nav-bar a.active .msr { font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24; }
+.nav-bar a.active .nav-label { max-width: 7.5em; margin-left: 8px; opacity: 1; transition-delay: 0s, 0s, 80ms; }
 
-/* Room so the footer isn't hidden behind the bar */
-body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+/* Room for the fixed app bar on top and the pill at the bottom */
+body { padding-top: 64px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 @media (min-width: 840px) {
   .nav-bar { display: none; }
   body { padding-bottom: 0; }
@@ -324,7 +329,7 @@ body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 /* ==========================================================================
    Hero
    ========================================================================== */
-main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
+main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); overflow-x: clip; }
 
 .hero {
   display: grid; gap: 40px; align-items: center;
@@ -602,14 +607,14 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
    ========================================================================== */
 .lightbox {
   padding: 0; border: 0; background: transparent;
-  max-width: min(1400px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  max-width: min(1400px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
   overflow: visible;
 }
 .lightbox::backdrop { background: rgb(0 0 0 / 0); transition: background-color var(--effects-slow-d) var(--effects-slow); }
 .lightbox[open]::backdrop { background: rgb(0 0 0 / 0.6); }
 .lightbox img {
   border-radius: var(--corner-xl);
-  max-width: 100%; max-height: calc(100vh - 32px); width: auto; height: auto;
+  max-width: 100%; max-height: calc(100vh - 32px); width: auto; height: auto; max-height: calc(100dvh - 32px);
   box-shadow: 0 12px 24px rgb(0 0 0 / 0.35);
 }
 .lightbox[open] img { animation: pop var(--spatial-default-d) var(--spatial-default); }
