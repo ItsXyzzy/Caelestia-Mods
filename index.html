@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Caelestia Mods by ItsXyzzy</title>
-  <meta name="description" content="Mods for Caelestia, the Quickshell desktop shell for Hyprland: a Notes tab, a battery popout, an hourly weather forecast and a reworked Performance tab.">
+  <meta name="description" content="Mods for Caelestia, the Quickshell desktop shell for Hyprland: a clock popout with a calendar and timers, a Notes tab, a battery popout, an hourly weather forecast and a reworked Performance tab.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1a6b51" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#8ad6b6" media="(prefers-color-scheme: dark)">
@@ -31,6 +31,7 @@
       <span class="brand-text">Caelestia Mods</span>
     </a>
     <nav class="app-bar-links" aria-label="Mods">
+      <a href="#clock">Clock</a>
       <a href="#notes">Notes</a>
       <a href="#performance">Performance</a>
       <a href="#weather">Weather</a>
@@ -48,6 +49,7 @@
   </header>
 
   <nav class="nav-bar" aria-label="Mods">
+    <a href="#clock"><span class="msr" aria-hidden="true">schedule</span><span class="nav-label">Clock</span></a>
     <a href="#notes"><span class="msr" aria-hidden="true">sticky_note_2</span><span class="nav-label">Notes</span></a>
     <a href="#performance"><span class="msr" aria-hidden="true">speed</span><span class="nav-label">Performance</span></a>
     <a href="#weather"><span class="msr" aria-hidden="true">partly_cloudy_day</span><span class="nav-label">Weather</span></a>
@@ -62,13 +64,14 @@
         <h1 class="hero-title reveal" style="--i:1">Mods for <span class="hl">Caelestia</span></h1>
         <p class="hero-lede reveal" style="--i:2">
           Add-ons for the <a href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">Caelestia</a> Quickshell desktop:
-          a Notes tab, a battery popout that tells you how long you've got, an hourly weather forecast and a rebuilt Performance tab.
+          a clock popout with a calendar and timers, a Notes tab, a battery popout that tells you how long you've got, an hourly weather forecast and a rebuilt Performance tab.
         </p>
         <div class="hero-actions reveal" style="--i:3">
           <a class="btn btn-filled btn-m" href="#mods"><span class="msr" aria-hidden="true">arrow_downward</span>Browse the mods</a>
           <a class="btn btn-tonal btn-m" href="https://ko-fi.com/craigdev" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">coffee</span>Buy me a coffee</a>
         </div>
         <ul class="chip-row reveal" style="--i:4" aria-label="Jump to a mod">
+          <li><a class="chip" href="#clock"><span class="msr" aria-hidden="true">schedule</span>Clock</a></li>
           <li><a class="chip" href="#notes"><span class="msr" aria-hidden="true">sticky_note_2</span>Notes</a></li>
           <li><a class="chip" href="#performance"><span class="msr" aria-hidden="true">speed</span>Performance Tab</a></li>
           <li><a class="chip" href="#weather"><span class="msr" aria-hidden="true">partly_cloudy_day</span>Weather</a></li>
@@ -90,6 +93,7 @@
               <image class="hero-slide" href="assets/screenshots/weather-v11.webp" width="1" height="1" preserveAspectRatio="xMidYMid slice"/>
               <g class="hero-slide"><rect width="1" height="1" fill="#283034"/><image href="assets/screenshots/battery-green.webp" x="0.1" y="0.238" width="0.8" height="0.524"/></g>
               <image class="hero-slide" href="assets/screenshots/notes-v2-editor.webp" width="1" height="1" preserveAspectRatio="xMidYMin slice"/>
+              <g class="hero-slide"><rect width="1" height="1" fill="#283135"/><image href="assets/screenshots/clock-timer.webp" x="0.176" y="0.05" width="0.648" height="0.9"/></g>
             </g>
           </svg>
         </button>
@@ -99,11 +103,71 @@
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Hourly Weather" data-icon="partly_cloudy_day" data-label="Hourly Weather v1.1.0"></button>
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Material Battery" data-icon="battery_charging_80" data-label="Material Battery v1.1.0"></button>
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Notes Tab" data-icon="sticky_note_2" data-label="Notes Tab v2.0.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Clock Popout" data-icon="schedule" data-label="Clock Popout v1.0.0"></button>
         </div>
       </div>
     </section>
 
     <div id="mods" class="mods">
+
+      <!-- Clock Popout (featured) -->
+      <article class="mod mod-featured reveal" id="clock" aria-labelledby="clock-title">
+        <div class="mod-media">
+          <div class="shot shot-tall" style="--ar: 486 / 675" data-group="clock">
+            <button class="shot-open" type="button" aria-label="Open full screenshot">
+              <img src="assets/screenshots/clock-timer.webp" data-full="assets/screenshots/full-clock-timer.webp" data-view="timer" class="is-on" width="494" height="686" alt="Clock popout on the Timer tab with 8 seconds left: a wavy progress ring around 00:08, ends at 16:31. On the bar, the clock has become the countdown, with the real time below it.">
+              <img src="assets/screenshots/clock-focus.webp" data-view="focus" width="486" height="675" alt="A Focus session running at 24:58 inside a wavy ring, with four round markers below it. The bar shows the countdown and the rounds." loading="lazy">
+              <img src="assets/screenshots/clock-countdown.webp" data-full="assets/screenshots/full-clock-calendar.webp" data-view="countdown" width="511" height="710" alt="Clock popout on the Calendar tab for December 2026, adding a countdown for Thursday 24 December. Below, Christmas Day is 17 days away, marked as a public holiday." loading="lazy">
+              <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
+            </button>
+          </div>
+          <div class="cbg" role="group" aria-label="Screenshot view">
+            <button type="button" class="cbg-btn" aria-pressed="true" data-target="timer">Timer</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="focus">Focus</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="countdown">Countdown</button>
+          </div>
+        </div>
+
+        <div class="mod-body">
+          <div class="mod-tags">
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.0.0</span>
+          </div>
+          <h2 class="mod-title" id="clock-title">Clock Popout</h2>
+          <p class="mod-desc">A calendar, timer, stopwatch and Pomodoro popout for the bar clock. While a timer runs, the clock itself becomes the countdown.</p>
+
+          <div class="mod-actions">
+            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/caelestia-clock-popout/releases/tag/v1.0.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.0.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/caelestia-clock-popout" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+          </div>
+        </div>
+
+        <ul class="features" aria-label="What's in v1.0.0">
+            <li class="feature reveal" style="--i:0">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">hourglass_bottom</span></span>
+              <div><h3>Hourglass bar clock</h3><p>The bar clock drains like an hourglass while a timer runs, with the real time in a cutout below.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:1">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">self_improvement</span></span>
+              <div><h3>Pomodoro focus</h3><p>Breaks switch colour, and rounds show on the bar.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:2">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">event</span></span>
+              <div><h3>Countdowns</h3><p>Click any day on the calendar to start one.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:3">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">celebration</span></span>
+              <div><h3>Public holidays</h3><p>Detected from your timezone.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:4">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">mouse</span></span>
+              <div><h3>Scroll the dial</h3><p>Left side for minutes, right side for seconds.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:5">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">timer</span></span>
+              <div><h3>Stopwatch with laps</h3><p>The fastest and slowest laps are highlighted.</p></div>
+            </li>
+          </ul>
+      </article>
 
       <!-- Notes Tab (featured) -->
       <article class="mod mod-featured reveal" id="notes" aria-labelledby="notes-title">
