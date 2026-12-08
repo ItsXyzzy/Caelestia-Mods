@@ -89,7 +89,7 @@
               <g class="hero-slide is-on"><rect width="1" height="1" fill="#2b3a3c"/><image href="assets/screenshots/perf-overview.webp" x="0.02" y="0.1" width="1.58" height="0.8" preserveAspectRatio="xMinYMid meet"/></g>
               <image class="hero-slide" href="assets/screenshots/weather-v11.webp" width="1" height="1" preserveAspectRatio="xMidYMid slice"/>
               <g class="hero-slide"><rect width="1" height="1" fill="#283034"/><image href="assets/screenshots/battery-green.webp" x="0.1" y="0.238" width="0.8" height="0.524"/></g>
-              <image class="hero-slide" href="assets/screenshots/notes-edit.webp" width="1" height="1" preserveAspectRatio="xMidYMin slice"/>
+              <image class="hero-slide" href="assets/screenshots/notes-v2-editor.webp" width="1" height="1" preserveAspectRatio="xMidYMin slice"/>
             </g>
           </svg>
         </button>
@@ -98,7 +98,7 @@
           <button type="button" class="hero-dot" aria-pressed="true" aria-label="Performance Tab" data-icon="new_releases" data-label="Performance Tab v1.3.0"></button>
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Hourly Weather" data-icon="partly_cloudy_day" data-label="Hourly Weather v1.1.0"></button>
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Material Battery" data-icon="battery_charging_80" data-label="Material Battery v1.1.0"></button>
-          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Notes Tab" data-icon="sticky_note_2" data-label="Notes Tab"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Notes Tab" data-icon="sticky_note_2" data-label="Notes Tab v2.0.0"></button>
         </div>
       </div>
     </section>
@@ -278,29 +278,68 @@
           </ul>
       </article>
 
-      <!-- Notes -->
-      <article class="mod reveal" id="notes" aria-labelledby="notes-title">
+      <!-- Notes Tab (featured) -->
+      <article class="mod mod-featured reveal" id="notes" aria-labelledby="notes-title">
         <div class="mod-media">
-          <div class="shot" style="--ar: 872 / 672" data-group="notes">
+          <div class="shot" style="--ar: 998 / 754" data-group="notes">
             <button class="shot-open" type="button" aria-label="Open full screenshot">
-              <img src="assets/screenshots/notes-edit.webp" data-full="assets/screenshots/full-notes-1.webp" data-view="edit" class="is-on" width="872" height="672" alt="Notes tab in the Caelestia dashboard, editing a note in Markdown with a formatting toolbar." loading="lazy">
-              <img src="assets/screenshots/notes-preview.webp" data-full="assets/screenshots/full-notes-2.webp" data-view="preview" width="872" height="672" alt="The same note shown in Preview, with the Markdown rendered as bold, italic, bullet and numbered lists." loading="lazy">
+              <img src="assets/screenshots/notes-v2-editor.webp" data-view="editor" class="is-on" width="998" height="754" alt="Notes tab in the Caelestia dashboard: a list of notes on the left and the note Hello World open in the editor, with a formatting toolbar and the markdown drawn in as a large heading, bold and italic text, bullets and a numbered list." loading="lazy">
+              <img src="assets/screenshots/notes-v2-search.webp" data-view="search" width="998" height="754" alt="Searching for Hello World: the list shows 2 of 10 notes, with the matching words underlined in each title." loading="lazy">
+              <img src="assets/screenshots/notes-v2-colours.webp" data-view="colours" width="998" height="754" alt="The colour picker open on a pinned note, with four colours from the wallpaper scheme. The note is pinned to the top of the list and tinted green." loading="lazy">
               <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
             </button>
           </div>
           <div class="cbg" role="group" aria-label="Screenshot view">
-            <button type="button" class="cbg-btn" aria-pressed="true" data-target="edit">Editing</button>
-            <button type="button" class="cbg-btn" aria-pressed="false" data-target="preview">Preview</button>
+            <button type="button" class="cbg-btn" aria-pressed="true" data-target="editor">Editor</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="search">Search</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="colours">Colours</button>
           </div>
         </div>
+
         <div class="mod-body">
-          <div class="mod-tags"><span class="tag tag-tertiary"><span class="msr" aria-hidden="true">handshake</span>In the KDE fork</span></div>
+          <div class="mod-tags">
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v2.0.0</span>
+            <span class="tag">Plain markdown files</span>
+          </div>
           <h2 class="mod-title" id="notes-title">Notes Tab</h2>
-          <p class="mod-desc">A notes section added to the dashboard. Write in Markdown with a formatting toolbar and keyboard shortcuts like Ctrl + B, then switch to Preview to see it rendered.</p>
+          <p class="mod-desc">A notes tab for the Caelestia dashboard. Plain markdown files, styled as you type.</p>
+
           <div class="mod-actions">
-            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard/releases/tag/v2.0.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v2.0.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
+
+        <ul class="features" aria-label="What's in v2.0.0">
+            <li class="feature reveal" style="--i:0">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">edit_note</span></span>
+              <div><h3>Live markdown</h3><p>Markers only show on the line you're editing. Bullets, clickable checkboxes, quote bars and rules are drawn in.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:1">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">folder_open</span></span>
+              <div><h3>Plain .md files</h3><p>Every note is a file in ~/.local/state/caelestia/notes/, so it works with Obsidian, git or Syncthing.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:2">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">search</span></span>
+              <div><h3>Search</h3><p>Looks through titles and bodies, and highlights matches in the list and the editor.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:3">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">push_pin</span></span>
+              <div><h3>Pins and colours</h3><p>Pin notes to the top and give them colours that follow your wallpaper scheme.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:4">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">undo</span></span>
+              <div><h3>Undo on delete</h3><p>A deleted note can be brought back for 5 seconds.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:5">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">palette</span></span>
+              <div><h3>Material 3 Expressive</h3><p>Uses Caelestia's own colours and motion.</p></div>
+            </li>
+            <li class="feature reveal" style="--i:6">
+              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">keyboard</span></span>
+              <div><h3>Keyboard shortcuts</h3><p>Format with shortcuts like Ctrl + B, or use the toolbar.</p></div>
+            </li>
+          </ul>
       </article>
 
     </div>
