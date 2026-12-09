@@ -214,6 +214,31 @@ a.btn[href="#top"]:hover .msr { transform: translateY(-2px); }
 .theme-toggle[aria-pressed="false"] .icon-moon { transform: rotate(-90deg) scale(0.4); opacity: 0; }
 .theme-toggle[aria-pressed="true"] .icon-sun { transform: rotate(90deg) scale(0.4); opacity: 0; }
 
+/* Contact card link: the "CD" avatar from craigdowdall.dev, shrunk to icon
+   button size. Hover morphs cookie → clover on a spring (script.js); a click
+   grows the shape over the page in that site's background before leaving. */
+.me-btn {
+  --me-fill: #8ab4f8;      /* craigdowdall.dev primary */
+  --me-ink: #0a2348;       /* craigdowdall.dev on-primary */
+  position: relative; display: inline-grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 20px;
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--spatial-fast-d) var(--spatial-fast);
+}
+.me-btn:hover { transform: scale(1.06); }
+.me-btn:active { transform: scale(0.9); transition-duration: 120ms; }
+.me-btn svg { grid-area: 1 / 1; width: 36px; height: 36px; fill: var(--me-fill); overflow: visible; }
+.me-btn span {
+  grid-area: 1 / 1; color: var(--me-ink);
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: -0.02em;
+}
+/* Exit wipe: a cookie the size of the screen, scaled down onto the button */
+.me-wipe {
+  position: fixed; z-index: 100; pointer-events: none;
+  background: #131a15;     /* craigdowdall.dev background */
+}
+@media (max-width: 379px) { .brand-text { font-size: 1.125rem; white-space: nowrap; } .app-bar-actions { gap: 0; } }
+
 /* Assist chips: 32dp, corner small, 18dp icon, pressed = corner small */
 .chip {
   display: inline-flex; align-items: center; gap: 8px;
@@ -720,7 +745,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); overflow
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; }
   .js .reveal { transform: none; }
-  .btn, .icon-btn, .chip, .cbg-btn, .morph, .shot img, .cta-icon, .feature-icon svg, .brand-mark, .theme-toggle .msr {
+  .btn, .icon-btn, .me-btn, .chip, .cbg-btn, .morph, .shot img, .cta-icon, .feature-icon svg, .brand-mark, .theme-toggle .msr {
     transition-property: opacity, background-color, color !important;
   }
   .shot img { transform: none !important; }

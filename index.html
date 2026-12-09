@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Caelestia Mods by ItsXyzzy</title>
-  <meta name="description" content="Mods for Caelestia, the Quickshell desktop shell for Hyprland: a clock popout with a calendar and timers, a Notes tab, a battery popout, an hourly weather forecast and a reworked Performance tab.">
+  <meta name="description"
+    content="Mods for Caelestia, the Quickshell desktop shell for Hyprland: a clock popout with a calendar and timers, a Notes tab, a battery popout, an hourly weather forecast and a reworked Performance tab.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1a6b51" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#8ad6b6" media="(prefers-color-scheme: dark)">
   <script>
-    // Set the theme before the page renders
+    // Set the theme to light or dark before the page renders
     (function () {
       var t = localStorage.getItem('theme');
       if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -19,15 +21,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body id="top">
   <a class="skip" href="#mods">Skip to mods</a>
 
   <header class="app-bar">
     <a class="brand" href="#top" aria-label="Caelestia Mods, back to top">
-      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg>
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <path data-shape="cookie9" data-size="100" />
+      </svg>
       <span class="brand-text">Caelestia Mods</span>
     </a>
     <nav class="app-bar-links" aria-label="Mods">
@@ -38,10 +44,22 @@
       <a href="#battery">Battery</a>
     </nav>
     <div class="app-bar-actions">
-      <a class="icon-btn" href="https://github.com/ItsXyzzy" target="_blank" rel="noopener" aria-label="ItsXyzzy on GitHub" title="ItsXyzzy on GitHub">
-        <svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      <a class="me-btn" id="me-btn" href="https://craigdowdall.dev" aria-label="Craig Dowdall, contact card"
+        title="Craig Dowdall">
+        <svg viewBox="0 0 1 1" aria-hidden="true">
+          <path id="me-path" data-shape="cookie9" data-size="1" />
+        </svg>
+        <span aria-hidden="true">CD</span>
       </a>
-      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Toggle dark theme">
+      <a class="icon-btn" href="https://github.com/ItsXyzzy" target="_blank" rel="noopener"
+        aria-label="ItsXyzzy on GitHub" title="ItsXyzzy on GitHub">
+        <svg class="gh" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+        </svg>
+      </a>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme"
+        title="Toggle dark theme">
         <span class="msr icon-sun" aria-hidden="true">light_mode</span>
         <span class="msr icon-moon" aria-hidden="true">dark_mode</span>
       </button>
@@ -51,59 +69,97 @@
   <nav class="nav-bar" aria-label="Mods">
     <a href="#clock"><span class="msr" aria-hidden="true">schedule</span><span class="nav-label">Clock</span></a>
     <a href="#notes"><span class="msr" aria-hidden="true">sticky_note_2</span><span class="nav-label">Notes</span></a>
-    <a href="#performance"><span class="msr" aria-hidden="true">speed</span><span class="nav-label">Performance</span></a>
-    <a href="#weather"><span class="msr" aria-hidden="true">partly_cloudy_day</span><span class="nav-label">Weather</span></a>
-    <a href="#battery"><span class="msr" aria-hidden="true">battery_charging_80</span><span class="nav-label">Battery</span></a>
+    <a href="#performance"><span class="msr" aria-hidden="true">speed</span><span
+        class="nav-label">Performance</span></a>
+    <a href="#weather"><span class="msr" aria-hidden="true">partly_cloudy_day</span><span
+        class="nav-label">Weather</span></a>
+    <a href="#battery"><span class="msr" aria-hidden="true">battery_charging_80</span><span
+        class="nav-label">Battery</span></a>
   </nav>
 
   <main>
-    <!-- Hero: the one hero moment on the page -->
+    <!-- Hero  -->
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow reveal" style="--i:0">By ItsXyzzy · for Caelestia on Hyprland</p>
         <h1 class="hero-title reveal" style="--i:1">Mods for <span class="hl">Caelestia</span></h1>
         <p class="hero-lede reveal" style="--i:2">
-          Add-ons for the <a href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">Caelestia</a> Quickshell desktop:
-          a clock popout with a calendar and timers, a Notes tab, a battery popout that tells you how long you've got, an hourly weather forecast and a rebuilt Performance tab.
+          Add-ons for the <a href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">Caelestia</a>
+          Quickshell desktop:
+          a clock popout with a calendar and timers, a Notes tab, a battery popout that tells you how long you've got,
+          an hourly weather forecast and a rebuilt Performance tab.
         </p>
         <div class="hero-actions reveal" style="--i:3">
-          <a class="btn btn-filled btn-m" href="#mods"><span class="msr" aria-hidden="true">arrow_downward</span>Browse the mods</a>
-          <a class="btn btn-tonal btn-m" href="https://ko-fi.com/craigdev" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">coffee</span>Buy me a coffee</a>
+          <a class="btn btn-filled btn-m" href="#mods"><span class="msr" aria-hidden="true">arrow_downward</span>Browse
+            the mods</a>
+          <a class="btn btn-tonal btn-m" href="https://ko-fi.com/craigdev" target="_blank" rel="noopener"><span
+              class="msr" aria-hidden="true">coffee</span>Buy me a coffee</a>
         </div>
         <ul class="chip-row reveal" style="--i:4" aria-label="Jump to a mod">
           <li><a class="chip" href="#clock"><span class="msr" aria-hidden="true">schedule</span>Clock</a></li>
           <li><a class="chip" href="#notes"><span class="msr" aria-hidden="true">sticky_note_2</span>Notes</a></li>
-          <li><a class="chip" href="#performance"><span class="msr" aria-hidden="true">speed</span>Performance Tab</a></li>
-          <li><a class="chip" href="#weather"><span class="msr" aria-hidden="true">partly_cloudy_day</span>Weather</a></li>
-          <li><a class="chip" href="#battery"><span class="msr" aria-hidden="true">battery_charging_80</span>Battery</a></li>
+          <li><a class="chip" href="#performance"><span class="msr" aria-hidden="true">speed</span>Performance Tab</a>
+          </li>
+          <li><a class="chip" href="#weather"><span class="msr" aria-hidden="true">partly_cloudy_day</span>Weather</a>
+          </li>
+          <li><a class="chip" href="#battery"><span class="msr" aria-hidden="true">battery_charging_80</span>Battery</a>
+          </li>
         </ul>
       </div>
 
       <div class="hero-art reveal" style="--i:2">
-        <span class="orb orb-a" aria-hidden="true"><svg viewBox="0 0 100 100"><path data-shape="sunny" data-size="100"/></svg></span>
-        <span class="orb orb-b" aria-hidden="true"><svg viewBox="0 0 100 100"><path data-shape="clover4" data-size="100"/></svg></span>
-        <span class="orb orb-c" aria-hidden="true"><svg viewBox="0 0 100 100"><path data-shape="cookie6" data-size="100"/></svg></span>
+        <span class="orb orb-a" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <path data-shape="sunny" data-size="100" />
+          </svg></span>
+        <span class="orb orb-b" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <path data-shape="clover4" data-size="100" />
+          </svg></span>
+        <span class="orb orb-c" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <path data-shape="cookie6" data-size="100" />
+          </svg></span>
         <!-- Each slide is one mod; the morph swaps to the next on every shape change -->
         <button class="morph" id="hero-morph" type="button" tabindex="-1" aria-hidden="true" title="Next mod">
           <svg viewBox="0 0 1 1" preserveAspectRatio="none">
-            <defs><clipPath id="morph-clip" clipPathUnits="userSpaceOnUse"><path id="morph-path"/></clipPath></defs>
+            <defs>
+              <clipPath id="morph-clip" clipPathUnits="userSpaceOnUse">
+                <path id="morph-path" />
+              </clipPath>
+            </defs>
             <g clip-path="url(#morph-clip)">
-              <rect width="1" height="1" class="morph-bg"/>
-              <g class="hero-slide is-on"><rect width="1" height="1" fill="#2b3a3c"/><image href="assets/screenshots/perf-overview.webp" x="0.02" y="0.1" width="1.58" height="0.8" preserveAspectRatio="xMinYMid meet"/></g>
-              <image class="hero-slide" href="assets/screenshots/weather-v11.webp" width="1" height="1" preserveAspectRatio="xMidYMid slice"/>
-              <g class="hero-slide"><rect width="1" height="1" fill="#283034"/><image href="assets/screenshots/battery-green.webp" x="0.1" y="0.238" width="0.8" height="0.524"/></g>
-              <image class="hero-slide" href="assets/screenshots/notes-v2-editor.webp" width="1" height="1" preserveAspectRatio="xMidYMin slice"/>
-              <g class="hero-slide"><rect width="1" height="1" fill="#283135"/><image href="assets/screenshots/clock-timer.webp" x="0.176" y="0.05" width="0.648" height="0.9"/></g>
+              <rect width="1" height="1" class="morph-bg" />
+              <g class="hero-slide is-on">
+                <rect width="1" height="1" fill="#2b3a3c" />
+                <image href="assets/screenshots/perf-overview.webp" x="0.02" y="0.1" width="1.58" height="0.8"
+                  preserveAspectRatio="xMinYMid meet" />
+              </g>
+              <image class="hero-slide" href="assets/screenshots/weather-v11.webp" width="1" height="1"
+                preserveAspectRatio="xMidYMid slice" />
+              <g class="hero-slide">
+                <rect width="1" height="1" fill="#283034" />
+                <image href="assets/screenshots/battery-green.webp" x="0.1" y="0.238" width="0.8" height="0.524" />
+              </g>
+              <image class="hero-slide" href="assets/screenshots/notes-v2-editor.webp" width="1" height="1"
+                preserveAspectRatio="xMidYMin slice" />
+              <g class="hero-slide">
+                <rect width="1" height="1" fill="#283135" />
+                <image href="assets/screenshots/clock-timer.webp" x="0.176" y="0.05" width="0.648" height="0.9" />
+              </g>
             </g>
           </svg>
         </button>
-        <span class="hero-badge" aria-hidden="true"><span class="msr" id="hero-badge-icon">new_releases</span><span id="hero-badge-text">Performance Tab v1.3.0</span></span>
+        <span class="hero-badge" aria-hidden="true"><span class="msr" id="hero-badge-icon">new_releases</span><span
+            id="hero-badge-text">Performance Tab v1.3.0</span></span>
         <div class="hero-dots" role="group" aria-label="Hero screenshot">
-          <button type="button" class="hero-dot" aria-pressed="true" aria-label="Performance Tab" data-icon="new_releases" data-label="Performance Tab v1.3.0"></button>
-          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Hourly Weather" data-icon="partly_cloudy_day" data-label="Hourly Weather v1.1.0"></button>
-          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Material Battery" data-icon="battery_charging_80" data-label="Material Battery v1.1.0"></button>
-          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Notes Tab" data-icon="sticky_note_2" data-label="Notes Tab v2.0.0"></button>
-          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Clock Popout" data-icon="schedule" data-label="Clock Popout v1.0.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="true" aria-label="Performance Tab"
+            data-icon="new_releases" data-label="Performance Tab v1.3.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Hourly Weather"
+            data-icon="partly_cloudy_day" data-label="Hourly Weather v1.1.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Material Battery"
+            data-icon="battery_charging_80" data-label="Material Battery v1.1.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Notes Tab" data-icon="sticky_note_2"
+            data-label="Notes Tab v2.0.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Clock Popout" data-icon="schedule"
+            data-label="Clock Popout v0.1.0"></button>
         </div>
       </div>
     </section>
@@ -115,9 +171,16 @@
         <div class="mod-media">
           <div class="shot shot-tall" style="--ar: 486 / 675" data-group="clock">
             <button class="shot-open" type="button" aria-label="Open full screenshot">
-              <img src="assets/screenshots/clock-timer.webp" data-full="assets/screenshots/full-clock-timer.webp" data-view="timer" class="is-on" width="494" height="686" alt="Clock popout on the Timer tab with 8 seconds left: a wavy progress ring around 00:08, ends at 16:31. On the bar, the clock has become the countdown, with the real time below it.">
-              <img src="assets/screenshots/clock-focus.webp" data-view="focus" width="486" height="675" alt="A Focus session running at 24:58 inside a wavy ring, with four round markers below it. The bar shows the countdown and the rounds." loading="lazy">
-              <img src="assets/screenshots/clock-countdown.webp" data-full="assets/screenshots/full-clock-calendar.webp" data-view="countdown" width="511" height="710" alt="Clock popout on the Calendar tab for December 2026, adding a countdown for Thursday 24 December. Below, Christmas Day is 17 days away, marked as a public holiday." loading="lazy">
+              <img src="assets/screenshots/clock-timer.webp" data-full="assets/screenshots/full-clock-timer.webp"
+                data-view="timer" class="is-on" width="494" height="686"
+                alt="Clock popout on the Timer tab with 8 seconds left: a wavy progress ring around 00:08, ends at 16:31. On the bar, the clock has become the countdown, with the real time below it.">
+              <img src="assets/screenshots/clock-focus.webp" data-view="focus" width="486" height="675"
+                alt="A Focus session running at 24:58 inside a wavy ring, with four round markers below it. The bar shows the countdown and the rounds."
+                loading="lazy">
+              <img src="assets/screenshots/clock-countdown.webp" data-full="assets/screenshots/full-clock-calendar.webp"
+                data-view="countdown" width="511" height="710"
+                alt="Clock popout on the Calendar tab for December 2026, adding a countdown for Thursday 24 December. Below, Christmas Day is 17 days away, marked as a public holiday."
+                loading="lazy">
               <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
             </button>
           </div>
@@ -130,43 +193,77 @@
 
         <div class="mod-body">
           <div class="mod-tags">
-            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.0.0</span>
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v0.1.0</span>
           </div>
           <h2 class="mod-title" id="clock-title">Clock Popout</h2>
-          <p class="mod-desc">A calendar, timer, stopwatch and Pomodoro popout for the bar clock. While a timer runs, the clock itself becomes the countdown.</p>
+          <p class="mod-desc">A calendar, timer, stopwatch and Pomodoro popout for the bar clock. While a timer runs,
+            the clock itself becomes the countdown.</p>
 
           <div class="mod-actions">
-            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/caelestia-clock-popout/releases/tag/v1.0.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.0.0</a>
-            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/caelestia-clock-popout" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+            <a class="btn btn-filled btn-s"
+              href="https://github.com/ItsXyzzy/caelestia-clock-popout/releases/tag/v0.1.0" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v0.1.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/caelestia-clock-popout" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
-        <ul class="features" aria-label="What's in v1.0.0">
-            <li class="feature reveal" style="--i:0">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">hourglass_bottom</span></span>
-              <div><h3>Hourglass bar clock</h3><p>The bar clock drains like an hourglass while a timer runs, with the real time in a cutout below.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:1">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">self_improvement</span></span>
-              <div><h3>Pomodoro focus</h3><p>Breaks switch colour, and rounds show on the bar.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:2">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">event</span></span>
-              <div><h3>Countdowns</h3><p>Click any day on the calendar to start one.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:3">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">celebration</span></span>
-              <div><h3>Public holidays</h3><p>Detected from your timezone.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:4">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">mouse</span></span>
-              <div><h3>Scroll the dial</h3><p>Left side for minutes, right side for seconds.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:5">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">timer</span></span>
-              <div><h3>Stopwatch with laps</h3><p>The fastest and slowest laps are highlighted.</p></div>
-            </li>
-          </ul>
+        <ul class="features" aria-label="What's in v0.1.0">
+          <li class="feature reveal" style="--i:0">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">hourglass_bottom</span></span>
+            <div>
+              <h3>Hourglass bar clock</h3>
+              <p>The bar clock drains like an hourglass while a timer runs, with the real time in a cutout below.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">self_improvement</span></span>
+            <div>
+              <h3>Pomodoro focus</h3>
+              <p>Breaks switch colour, and rounds show on the bar.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">event</span></span>
+            <div>
+              <h3>Countdowns</h3>
+              <p>Click any day on the calendar to start one.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">celebration</span></span>
+            <div>
+              <h3>Public holidays</h3>
+              <p>Detected from your timezone.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">mouse</span></span>
+            <div>
+              <h3>Scroll the dial</h3>
+              <p>Left side for minutes, right side for seconds.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:5">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">timer</span></span>
+            <div>
+              <h3>Stopwatch with laps</h3>
+              <p>The fastest and slowest laps are highlighted.</p>
+            </div>
+          </li>
+        </ul>
       </article>
 
       <!-- Notes Tab (featured) -->
@@ -174,9 +271,15 @@
         <div class="mod-media">
           <div class="shot" style="--ar: 998 / 754" data-group="notes">
             <button class="shot-open" type="button" aria-label="Open full screenshot">
-              <img src="assets/screenshots/notes-v2-editor.webp" data-view="editor" class="is-on" width="998" height="754" alt="Notes tab in the Caelestia dashboard: a list of notes on the left and the note Hello World open in the editor, with a formatting toolbar and the markdown drawn in as a large heading, bold and italic text, bullets and a numbered list.">
-              <img src="assets/screenshots/notes-v2-search.webp" data-view="search" width="998" height="754" alt="Searching for Hello World: the list shows 2 of 10 notes, with the matching words underlined in each title." loading="lazy">
-              <img src="assets/screenshots/notes-v2-colours.webp" data-view="colours" width="998" height="754" alt="The colour picker open on a pinned note, with four colours from the wallpaper scheme. The note is pinned to the top of the list and tinted green." loading="lazy">
+              <img src="assets/screenshots/notes-v2-editor.webp" data-view="editor" class="is-on" width="998"
+                height="754"
+                alt="Notes tab in the Caelestia dashboard: a list of notes on the left and the note Hello World open in the editor, with a formatting toolbar and the markdown drawn in as a large heading, bold and italic text, bullets and a numbered list.">
+              <img src="assets/screenshots/notes-v2-search.webp" data-view="search" width="998" height="754"
+                alt="Searching for Hello World: the list shows 2 of 10 notes, with the matching words underlined in each title."
+                loading="lazy">
+              <img src="assets/screenshots/notes-v2-colours.webp" data-view="colours" width="998" height="754"
+                alt="The colour picker open on a pinned note, with four colours from the wallpaper scheme. The note is pinned to the top of the list and tinted green."
+                loading="lazy">
               <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
             </button>
           </div>
@@ -196,41 +299,81 @@
           <p class="mod-desc">A notes tab for the Caelestia dashboard. Plain markdown files, styled as you type.</p>
 
           <div class="mod-actions">
-            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard/releases/tag/v2.0.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v2.0.0</a>
-            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+            <a class="btn btn-filled btn-s"
+              href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard/releases/tag/v2.0.0" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v2.0.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Notes-Dashboard"
+              target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
         <ul class="features" aria-label="What's in v2.0.0">
-            <li class="feature reveal" style="--i:0">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">edit_note</span></span>
-              <div><h3>Live markdown</h3><p>Markers only show on the line you're editing. Bullets, clickable checkboxes, quote bars and rules are drawn in.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:1">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">folder_open</span></span>
-              <div><h3>Plain .md files</h3><p>Every note is a file in ~/.local/state/caelestia/notes/, so it works with Obsidian, git or Syncthing.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:2">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">search</span></span>
-              <div><h3>Search</h3><p>Looks through titles and bodies, and highlights matches in the list and the editor.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:3">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">push_pin</span></span>
-              <div><h3>Pins and colours</h3><p>Pin notes to the top and give them colours that follow your wallpaper scheme.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:4">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">undo</span></span>
-              <div><h3>Undo on delete</h3><p>A deleted note can be brought back for 5 seconds.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:5">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">palette</span></span>
-              <div><h3>Material 3 Expressive</h3><p>Uses Caelestia's own colours and motion.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:6">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">keyboard</span></span>
-              <div><h3>Keyboard shortcuts</h3><p>Format with shortcuts like Ctrl + B, or use the toolbar.</p></div>
-            </li>
-          </ul>
+          <li class="feature reveal" style="--i:0">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">edit_note</span></span>
+            <div>
+              <h3>Live markdown</h3>
+              <p>Markers only show on the line you're editing. Bullets, clickable checkboxes, quote bars and rules are
+                drawn in.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">folder_open</span></span>
+            <div>
+              <h3>Plain .md files</h3>
+              <p>Every note is a file in ~/.local/state/caelestia/notes/, so it works with Obsidian, git or Syncthing.
+              </p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">search</span></span>
+            <div>
+              <h3>Search</h3>
+              <p>Looks through titles and bodies, and highlights matches in the list and the editor.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">push_pin</span></span>
+            <div>
+              <h3>Pins and colours</h3>
+              <p>Pin notes to the top and give them colours that follow your wallpaper scheme.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">undo</span></span>
+            <div>
+              <h3>Undo on delete</h3>
+              <p>A deleted note can be brought back for 5 seconds.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:5">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">palette</span></span>
+            <div>
+              <h3>Material 3 Expressive</h3>
+              <p>Uses Caelestia's own colours and motion.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:6">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">keyboard</span></span>
+            <div>
+              <h3>Keyboard shortcuts</h3>
+              <p>Format with shortcuts like Ctrl + B, or use the toolbar.</p>
+            </div>
+          </li>
+        </ul>
       </article>
 
       <!-- Performance Tab (featured) -->
@@ -238,8 +381,13 @@
         <div class="mod-media">
           <div class="shot" style="--ar: 1170 / 592" data-group="perf">
             <button class="shot-open" type="button" aria-label="Open full screenshot">
-              <img src="assets/screenshots/perf-overview.webp" data-full="assets/screenshots/full-perf-1.webp" data-view="overview" class="is-on" width="1170" height="592" alt="Performance tab in Overview mode: CPU and GPU cards with temperature rings and usage sparklines, storage, network graph with scale label, memory with swap, and a battery card showing power draw and health.">
-              <img src="assets/screenshots/perf-processes.webp" data-full="assets/screenshots/full-perf-2.webp" data-view="processes" width="1170" height="592" alt="Performance tab in Processes mode: the top five processes with CPU and memory bars, sort chips for CPU and Memory, and an end-process button on each row." loading="lazy">
+              <img src="assets/screenshots/perf-overview.webp" data-full="assets/screenshots/full-perf-1.webp"
+                data-view="overview" class="is-on" width="1170" height="592"
+                alt="Performance tab in Overview mode: CPU and GPU cards with temperature rings and usage sparklines, storage, network graph with scale label, memory with swap, and a battery card showing power draw and health.">
+              <img src="assets/screenshots/perf-processes.webp" data-full="assets/screenshots/full-perf-2.webp"
+                data-view="processes" width="1170" height="592"
+                alt="Performance tab in Processes mode: the top five processes with CPU and memory bars, sort chips for CPU and Memory, and an end-process button on each row."
+                loading="lazy">
               <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
             </button>
           </div>
@@ -255,37 +403,67 @@
             <span class="tag">Works on desktop and laptop</span>
           </div>
           <h2 class="mod-title" id="perf-title">Performance Tab</h2>
-          <p class="mod-desc">A rework of the dashboard's Performance tab, built to run on any machine. Anything your hardware doesn't report just hides.</p>
+          <p class="mod-desc">A rework of the dashboard's Performance tab, built to run on any machine. Anything your
+            hardware doesn't report just hides.</p>
 
 
           <div class="mod-actions">
-            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab/releases/tag/v1.3.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.3.0</a>
-            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+            <a class="btn btn-filled btn-s"
+              href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab/releases/tag/v1.3.0" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.3.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab"
+              target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
         <ul class="features" aria-label="What's in v1.3.0">
-            <li class="feature reveal" style="--i:0">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">memory</span></span>
-              <div><h3>CPU and GPU cards</h3><p>Temperature ring, usage sparklines and cleaned-up hardware names.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:1">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">format_list_numbered</span></span>
-              <div><h3>Top processes</h3><p>An Overview/Processes toggle swaps the CPU/GPU cards for the top 5 processes, sorted by CPU or memory, with a confirm-to-end button.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:2">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">battery_charging_full</span></span>
-              <div><h3>Memory and battery</h3><p>Memory shows swap. Battery shows power draw, health and time to full.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:3">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">monitoring</span></span>
-              <div><h3>Network graph</h3><p>Has a scale label, and the graphs keep recording in the background.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:4">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">system_update_alt</span></span>
-              <div><h3>Patch-based installer</h3><p>Upgrades older versions in place.</p></div>
-            </li>
-          </ul>
+          <li class="feature reveal" style="--i:0">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">memory</span></span>
+            <div>
+              <h3>CPU and GPU cards</h3>
+              <p>Temperature ring, usage sparklines and cleaned-up hardware names.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">format_list_numbered</span></span>
+            <div>
+              <h3>Top processes</h3>
+              <p>An Overview/Processes toggle swaps the CPU/GPU cards for the top 5 processes, sorted by CPU or memory,
+                with a confirm-to-end button.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">battery_charging_full</span></span>
+            <div>
+              <h3>Memory and battery</h3>
+              <p>Memory shows swap. Battery shows power draw, health and time to full.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">monitoring</span></span>
+            <div>
+              <h3>Network graph</h3>
+              <p>Has a scale label, and the graphs keep recording in the background.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">system_update_alt</span></span>
+            <div>
+              <h3>Patch-based installer</h3>
+              <p>Upgrades older versions in place.</p>
+            </div>
+          </li>
+        </ul>
       </article>
 
       <!-- Hourly Weather (featured) -->
@@ -293,7 +471,10 @@
         <div class="mod-media">
           <div class="shot" style="--ar: 854 / 734" data-group="weather">
             <button class="shot-open" type="button" aria-label="Open full screenshot">
-              <img src="assets/screenshots/weather-v11.webp" data-full="assets/screenshots/full-weather-v11.webp" class="is-on" width="854" height="734" alt="Weather tab for Navan: 11°C and overcast, the summary “Overcast now, staying dry, high of 11°”, detail cards for rain chance, humidity, feels like and wind with a note under each, and the hourly forecast graph with times, icons and a 24% rain chance." loading="lazy">
+              <img src="assets/screenshots/weather-v11.webp" data-full="assets/screenshots/full-weather-v11.webp"
+                class="is-on" width="854" height="734"
+                alt="Weather tab for Navan: 11°C and overcast, the summary “Overcast now, staying dry, high of 11°”, detail cards for rain chance, humidity, feels like and wind with a note under each, and the hourly forecast graph with times, icons and a 24% rain chance."
+                loading="lazy">
               <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
             </button>
           </div>
@@ -305,45 +486,87 @@
             <span class="tag">No extra network requests</span>
           </div>
           <h2 class="mod-title" id="weather-title">Hourly Weather</h2>
-          <p class="mod-desc">Adds an hourly forecast to the Weather tab: a temperature graph for the whole week, a one-line summary of the day and detail cards that tell you what the numbers mean.</p>
-          <blockquote class="summary-demo"><span class="msr" aria-hidden="true">cloud</span>Overcast now, staying dry, high of 11°.</blockquote>
+          <p class="mod-desc">Adds an hourly forecast to the Weather tab: a temperature graph for the whole week, a
+            one-line summary of the day and detail cards that tell you what the numbers mean.</p>
+          <blockquote class="summary-demo"><span class="msr" aria-hidden="true">cloud</span>Overcast now, staying dry,
+            high of 11°.</blockquote>
 
           <div class="mod-actions">
-            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather/releases/tag/v1.1.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.0</a>
-            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+            <a class="btn btn-filled btn-s"
+              href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather/releases/tag/v1.1.0" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather"
+              target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
         <ul class="features" aria-label="What's in v1.1.0">
-            <li class="feature reveal" style="--i:0">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">show_chart</span></span>
-              <div><h3>Week-long hourly graph</h3><p>Temperatures for the whole week, scrolled with arrows, with times, weather icons and rain chance underneath.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:1">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">unfold_less</span></span>
-              <div><h3>Collapsible forecast</h3><p>Fold the hourly card away. The installer asks whether it starts expanded or collapsed.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:2">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">short_text</span></span>
-              <div><h3>One-line summary</h3><p>A sentence about the day, like “Overcast now, staying dry, high of 11°.”</p></div>
-            </li>
-            <li class="feature reveal" style="--i:3">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">straighten</span></span>
-              <div><h3>Steady graph scale</h3><p>The scale looks a few pages around the view, so it doesn't jump as you scroll.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:4">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">dashboard</span></span>
-              <div><h3>Detail cards with notes</h3><p>Rain chance for the next 3 hours, humidity from Dry to Very humid, how much colder or warmer it feels, and wind by Beaufort name (in mph when using °F).</p></div>
-            </li>
-            <li class="feature reveal" style="--i:5">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">schedule</span></span>
-              <div><h3>Stays current</h3><p>The “Now” column, summary and date follow the clock while the dashboard is open.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:6">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">cloud_off</span></span>
-              <div><h3>No extra requests</h3><p>Uses the data the Weather tab already loads.</p></div>
-            </li>
-          </ul>
+          <li class="feature reveal" style="--i:0">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">show_chart</span></span>
+            <div>
+              <h3>Week-long hourly graph</h3>
+              <p>Temperatures for the whole week, scrolled with arrows, with times, weather icons and rain chance
+                underneath.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">unfold_less</span></span>
+            <div>
+              <h3>Collapsible forecast</h3>
+              <p>Fold the hourly card away. The installer asks whether it starts expanded or collapsed.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">short_text</span></span>
+            <div>
+              <h3>One-line summary</h3>
+              <p>A sentence about the day, like “Overcast now, staying dry, high of 11°.”</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">straighten</span></span>
+            <div>
+              <h3>Steady graph scale</h3>
+              <p>The scale looks a few pages around the view, so it doesn't jump as you scroll.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">dashboard</span></span>
+            <div>
+              <h3>Detail cards with notes</h3>
+              <p>Rain chance for the next 3 hours, humidity from Dry to Very humid, how much colder or warmer it feels,
+                and wind by Beaufort name (in mph when using °F).</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:5">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">schedule</span></span>
+            <div>
+              <h3>Stays current</h3>
+              <p>The “Now” column, summary and date follow the clock while the dashboard is open.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:6">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">cloud_off</span></span>
+            <div>
+              <h3>No extra requests</h3>
+              <p>Uses the data the Weather tab already loads.</p>
+            </div>
+          </li>
+        </ul>
       </article>
 
       <!-- Material Battery (featured) -->
@@ -351,9 +574,16 @@
         <div class="mod-media">
           <div class="shot" style="--ar: 470 / 300" data-group="battery">
             <button class="shot-open" type="button" aria-label="Open full screenshot">
-              <img src="assets/screenshots/battery-green.webp" data-view="charging" class="is-on" width="467" height="306" alt="Battery popout while charging: the card turns green and shows 35%, full at 14:06." loading="lazy">
-              <img src="assets/screenshots/battery-until.webp" data-full="assets/screenshots/full-battery-1.webp" data-view="until" width="470" height="300" alt="Battery popout at 78% on battery, showing the time it will run out, until 6:20 PM, inside the card." loading="lazy">
-              <img src="assets/screenshots/battery-left.webp" data-full="assets/screenshots/full-battery-2.webp" data-view="left" width="470" height="300" alt="Battery popout at 77% showing 6h 5m left inside the card." loading="lazy">
+              <img src="assets/screenshots/battery-green.webp" data-view="charging" class="is-on" width="467"
+                height="306" alt="Battery popout while charging: the card turns green and shows 35%, full at 14:06."
+                loading="lazy">
+              <img src="assets/screenshots/battery-until.webp" data-full="assets/screenshots/full-battery-1.webp"
+                data-view="until" width="470" height="300"
+                alt="Battery popout at 78% on battery, showing the time it will run out, until 6:20 PM, inside the card."
+                loading="lazy">
+              <img src="assets/screenshots/battery-left.webp" data-full="assets/screenshots/full-battery-2.webp"
+                data-view="left" width="470" height="300"
+                alt="Battery popout at 77% showing 6h 5m left inside the card." loading="lazy">
               <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
             </button>
           </div>
@@ -370,77 +600,127 @@
             <span class="tag">Follows your colour scheme</span>
           </div>
           <h2 class="mod-title" id="battery-title">Material Battery</h2>
-          <p class="mod-desc">A restyled battery popout with a wide fill gauge. It turns green while charging and shows time left, or time until full, right inside the gauge.</p>
+          <p class="mod-desc">A restyled battery popout with a wide fill gauge. It turns green while charging and shows
+            time left, or time until full, right inside the gauge.</p>
 
           <div class="mod-actions">
-            <a class="btn btn-filled btn-s" href="https://github.com/ItsXyzzy/caelestia-material-battery/releases/tag/v1.1.0" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.0</a>
-            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/caelestia-material-battery" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
+            <a class="btn btn-filled btn-s"
+              href="https://github.com/ItsXyzzy/caelestia-material-battery/releases/tag/v1.1.0" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.0</a>
+            <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/caelestia-material-battery"
+              target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
         <ul class="features" aria-label="What's in v1.1.0">
-            <li class="feature reveal" style="--i:0">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">battery_horiz_075</span></span>
-              <div><h3>Wide fill gauge</h3><p>The text changes colour as the fill passes under it, Material 3 style.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:1">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">timer</span></span>
-              <div><h3>Time inside the gauge</h3><p>Time left, like “6h 29m left”, or time until, like “until 6:20 PM”. The installer asks which, and 12h or 24h.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:2">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">power</span></span>
-              <div><h3>Green while plugged in</h3><p>Uses your colour scheme's success colours.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:3">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">bolt</span></span>
-              <div><h3>Charging pulse</h3><p>Only runs while it’s actually charging, and sweeps faster on a faster charger.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:4">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">battery_alert</span></span>
-              <div><h3>Red when low</h3><p>Turns red at 15% or below on battery.</p></div>
-            </li>
-            <li class="feature reveal" style="--i:5">
-              <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie9" data-size="100"/></svg><span class="msr" aria-hidden="true">battery_full</span></span>
-              <div><h3>Full and charge limits</h3><p>Shows “Full”, or “Holding at 80%” when a charge limit stops it charging.</p></div>
-            </li>
-          </ul>
+          <li class="feature reveal" style="--i:0">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">battery_horiz_075</span></span>
+            <div>
+              <h3>Wide fill gauge</h3>
+              <p>The text changes colour as the fill passes under it, Material 3 style.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">timer</span></span>
+            <div>
+              <h3>Time inside the gauge</h3>
+              <p>Time left, like “6h 29m left”, or time until, like “until 6:20 PM”. The installer asks which, and 12h
+                or 24h.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">power</span></span>
+            <div>
+              <h3>Green while plugged in</h3>
+              <p>Uses your colour scheme's success colours.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">bolt</span></span>
+            <div>
+              <h3>Charging pulse</h3>
+              <p>Only runs while it’s actually charging, and sweeps faster on a faster charger.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">battery_alert</span></span>
+            <div>
+              <h3>Red when low</h3>
+              <p>Turns red at 15% or below on battery.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:5">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">battery_full</span></span>
+            <div>
+              <h3>Full and charge limits</h3>
+              <p>Shows “Full”, or “Holding at 80%” when a charge limit stops it charging.</p>
+            </div>
+          </li>
+        </ul>
       </article>
 
     </div>
 
     <!-- Ko-fi call to action -->
     <section class="cta reveal" aria-labelledby="cta-title">
-      <svg class="cta-deco cta-deco-a" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="flower" data-size="100"/></svg>
-      <svg class="cta-deco cta-deco-b" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="sunny" data-size="100"/></svg>
+      <svg class="cta-deco cta-deco-a" viewBox="0 0 100 100" aria-hidden="true">
+        <path data-shape="flower" data-size="100" />
+      </svg>
+      <svg class="cta-deco cta-deco-b" viewBox="0 0 100 100" aria-hidden="true">
+        <path data-shape="sunny" data-size="100" />
+      </svg>
 
       <div class="cta-art" aria-hidden="true">
-        <svg class="cta-shape" viewBox="0 0 100 100"><path data-shape="cookie9" data-size="100"/></svg>
+        <svg class="cta-shape" viewBox="0 0 100 100">
+          <path data-shape="cookie9" data-size="100" />
+        </svg>
         <span class="cta-steam"><i></i><i></i><i></i></span>
         <span class="msr cta-icon">coffee</span>
-        <svg class="cta-orb" viewBox="0 0 100 100"><path data-shape="clover4" data-size="100"/></svg>
+        <svg class="cta-orb" viewBox="0 0 100 100">
+          <path data-shape="clover4" data-size="100" />
+        </svg>
       </div>
 
       <div class="cta-copy">
         <h2 class="cta-title" id="cta-title">Enjoying the mods?</h2>
-        <p class="cta-text">They're free and always will be. If one of them made your desktop a little nicer, a coffee helps me keep building and updating them.</p>
+        <p class="cta-text">They're free and always will be. If one of them made your desktop a little nicer, a coffee
+          helps me keep building and updating them.</p>
         <div class="cta-actions">
-          <a class="btn btn-m cta-btn" href="https://ko-fi.com/craigdev" target="_blank" rel="noopener"><span class="msr" aria-hidden="true">favorite</span>Support me on Ko-fi</a>
+          <a class="btn btn-m cta-btn" href="https://ko-fi.com/craigdev" target="_blank" rel="noopener"><span
+              class="msr" aria-hidden="true">favorite</span>Support me on Ko-fi</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <svg class="footer-mark" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="flower" data-size="100"/></svg>
-    <p>Made by <a href="https://github.com/ItsXyzzy" target="_blank" rel="noopener">ItsXyzzy</a> for <a href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">caelestia-dots/shell</a>.</p>
+    <svg class="footer-mark" viewBox="0 0 100 100" aria-hidden="true">
+      <path data-shape="flower" data-size="100" />
+    </svg>
+    <p>Made by <a href="https://github.com/ItsXyzzy" target="_blank" rel="noopener">ItsXyzzy</a> for <a
+        href="https://github.com/caelestia-dots/shell" target="_blank" rel="noopener">caelestia-dots/shell</a>.</p>
     <a class="btn btn-text btn-s" href="#top"><span class="msr" aria-hidden="true">arrow_upward</span>Back to top</a>
   </footer>
 
   <dialog class="lightbox" id="lightbox" aria-label="Full screenshot">
     <img alt="">
-    <button class="icon-btn icon-btn-filled lightbox-close" type="button" aria-label="Close" autofocus><span class="msr" aria-hidden="true">close</span></button>
+    <button class="icon-btn icon-btn-filled lightbox-close" type="button" aria-label="Close" autofocus><span class="msr"
+        aria-hidden="true">close</span></button>
   </dialog>
 
   <script src="script.js"></script>
 </body>
+
 </html>

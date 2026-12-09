@@ -143,6 +143,62 @@
   });
 
   /* ------------------------------------------------------------------
+     Contact card link. Hover morphs cookie9 → clover4 with a spin, on the
+     M3 Expressive fast spatial spring (stiffness 800, damping ratio 0.6).
+     Clicking grows the current shape over the page in craigdowdall.dev's
+     background, so its own entry animation picks up where this one ends.
+     ------------------------------------------------------------------ */
+  const meBtn = document.getElementById('me-btn');
+  const mePath = document.getElementById('me-path');
+  const meRest = sample('cookie9'), meHover = sample('clover4');
+  const meShape = p => meRest.map((x, i) => x + (meHover[i] - x) * p);
+  {
+    const STIFF = 800, DAMP = 2 * 0.6 * Math.sqrt(STIFF);
+    let p = 0, v = 0, target = 0, rot = 0, rotV = 0, rotTarget = 0, last = 0, running = false;
+    const tick = now => {
+      const dt = Math.min((now - (last || now)) / 1000, 1 / 30);
+      last = now;
+      v += (-STIFF * (p - target) - DAMP * v) * dt; p += v * dt;
+      rotV += (-STIFF * (rot - rotTarget) - DAMP * rotV) * dt; rot += rotV * dt;
+      mePath.setAttribute('d', pathFrom(meShape(p), 1, rot - Math.PI / 2));
+      const settled = Math.abs(p - target) < 0.001 && Math.abs(v) < 0.001 && Math.abs(rot - rotTarget) < 0.001;
+      if (settled) { running = false; last = 0; } else requestAnimationFrame(tick);
+    };
+    const go = on => {
+      if (reduceMotion.matches) return;
+      target = on ? 1 : 0;
+      rotTarget = on ? Math.PI / 4 : 0;
+      if (!running) { running = true; requestAnimationFrame(tick); }
+    };
+    ['pointerenter', 'focus'].forEach(e => meBtn.addEventListener(e, () => go(true)));
+    ['pointerleave', 'blur'].forEach(e => meBtn.addEventListener(e, () => go(false)));
+
+    meBtn.addEventListener('click', e => {
+      if (reduceMotion.matches || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const b = meBtn.querySelector('svg').getBoundingClientRect();
+      const x = b.left + b.width / 2, y = b.top + b.height / 2;
+      const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      // The cookie's valleys must still clear the far corner at full size
+      const D = Math.ceil(2.6 * R);
+      const wipe = document.createElement('div');
+      wipe.className = 'me-wipe';
+      Object.assign(wipe.style, { width: D + 'px', height: D + 'px', left: x - D / 2 + 'px', top: y - D / 2 + 'px' });
+      document.body.append(wipe);
+      const clip = r => `path('${pathFrom(r, D, -Math.PI / 2)}')`;
+      const s0 = b.width / D;
+      wipe.animate({
+        clipPath: [clip(meShape(p)), clip(meRest)],
+        transform: [`scale(${s0}) rotate(${rot}rad)`, `scale(1) rotate(${rot + Math.PI / 3}rad)`],
+      }, { duration: 650, easing: 'cubic-bezier(0.39, 1.29, 0.35, 0.98)', fill: 'forwards' });
+      // The screen is covered by ~250ms; start loading while the spin settles
+      setTimeout(() => { location.href = meBtn.href; }, 400);
+      // Back button restores this page from the bfcache: drop the wipe
+      addEventListener('pageshow', () => wipe.remove(), { once: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Scroll reveal
      ------------------------------------------------------------------ */
   const io = new IntersectionObserver(entries => {
