@@ -128,6 +128,10 @@
             <g clip-path="url(#morph-clip)">
               <rect width="1" height="1" class="morph-bg" />
               <g class="hero-slide is-on">
+                <rect width="1" height="1" fill="#262f30" />
+                <image href="assets/screenshots/clock-timer.webp" x="0.202" y="0.05" width="0.596" height="0.9" />
+              </g>
+              <g class="hero-slide">
                 <rect width="1" height="1" fill="#2b3a3c" />
                 <image href="assets/screenshots/perf-overview.webp" x="0.02" y="0.1" width="1.58" height="0.8"
                   preserveAspectRatio="xMinYMid meet" />
@@ -140,26 +144,24 @@
               </g>
               <image class="hero-slide" href="assets/screenshots/notes-v2-editor.webp" width="1" height="1"
                 preserveAspectRatio="xMidYMin slice" />
-              <g class="hero-slide">
-                <rect width="1" height="1" fill="#283135" />
-                <image href="assets/screenshots/clock-timer.webp" x="0.176" y="0.05" width="0.648" height="0.9" />
-              </g>
             </g>
           </svg>
         </button>
         <span class="hero-badge" aria-hidden="true"><span class="msr" id="hero-badge-icon">new_releases</span><span
-            id="hero-badge-text">Performance Tab v1.3.0</span></span>
+            id="hero-badge-text">Clock Popout v1.0.0</span></span>
+        <span class="tag hero-compat"><span class="msr" aria-hidden="true">check_circle</span>Supports Caelestia
+          2.6</span>
         <div class="hero-dots" role="group" aria-label="Hero screenshot">
-          <button type="button" class="hero-dot" aria-pressed="true" aria-label="Performance Tab"
-            data-icon="new_releases" data-label="Performance Tab v1.3.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="true" aria-label="Clock Popout"
+            data-icon="new_releases" data-label="Clock Popout v1.0.0"></button>
+          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Performance Tab" data-icon="speed"
+            data-label="Performance Tab v1.3.1"></button>
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Hourly Weather"
-            data-icon="partly_cloudy_day" data-label="Hourly Weather v1.1.0"></button>
+            data-icon="partly_cloudy_day" data-label="Hourly Weather v1.1.1"></button>
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Material Battery"
-            data-icon="battery_charging_80" data-label="Material Battery v1.1.0"></button>
+            data-icon="battery_charging_80" data-label="Material Battery v1.1.1"></button>
           <button type="button" class="hero-dot" aria-pressed="false" aria-label="Notes Tab" data-icon="sticky_note_2"
             data-label="Notes Tab v2.0.0"></button>
-          <button type="button" class="hero-dot" aria-pressed="false" aria-label="Clock Popout" data-icon="schedule"
-            data-label="Clock Popout v0.1.0"></button>
         </div>
       </div>
     </section>
@@ -169,17 +171,22 @@
       <!-- Clock Popout (featured) -->
       <article class="mod mod-featured reveal" id="clock" aria-labelledby="clock-title">
         <div class="mod-media">
-          <div class="shot shot-tall" style="--ar: 486 / 675" data-group="clock">
+          <div class="shot shot-tall" style="--ar: 490 / 740" data-group="clock">
             <button class="shot-open" type="button" aria-label="Open full screenshot">
-              <img src="assets/screenshots/clock-timer.webp" data-full="assets/screenshots/full-clock-timer.webp"
-                data-view="timer" class="is-on" width="494" height="686"
-                alt="Clock popout on the Timer tab with 8 seconds left: a wavy progress ring around 00:08, ends at 16:31. On the bar, the clock has become the countdown, with the real time below it.">
-              <img src="assets/screenshots/clock-focus.webp" data-view="focus" width="486" height="675"
-                alt="A Focus session running at 24:58 inside a wavy ring, with four round markers below it. The bar shows the countdown and the rounds."
+              <img src="assets/screenshots/clock-timer.webp" data-view="timer" class="is-on" width="469" height="708"
+                alt="Clock popout on the Timer tab with 8 seconds left: a wavy progress ring around 00:08, ends at 13:43. On the bar, the clock has become the countdown, with the real time below it.">
+              <img src="assets/screenshots/clock-focus.webp" data-view="focus" width="481" height="726"
+                alt="A Focus session running at 24:59 inside a wavy ring, with the line “Pick the hardest part first.” below it. The bar shows the countdown and a stack of round segments."
+                loading="lazy">
+              <img src="assets/screenshots/clock-stats.webp" data-view="stats" width="490" height="740"
+                alt="Focus stats: a 0-day streak, no sessions yet today, a best streak of 1 day, 25 minutes focused over 1 session and 1 cycle, and a chart of the last 7 days with one bar on Friday."
                 loading="lazy">
               <img src="assets/screenshots/clock-countdown.webp" data-full="assets/screenshots/full-clock-calendar.webp"
-                data-view="countdown" width="511" height="710"
-                alt="Clock popout on the Calendar tab for December 2026, adding a countdown for Thursday 24 December. Below, Christmas Day is 17 days away, marked as a public holiday."
+                data-view="countdown" width="489" height="738"
+                alt="Clock popout on the Calendar tab for December 2026, naming a countdown “Christmas Eve!” for 24 December. Below, Christmas Day is 11 days away, marked as a public holiday."
+                loading="lazy">
+              <img src="assets/screenshots/clock-world.webp" data-view="world" width="486" height="734"
+                alt="World clocks: a daylight ribbon with markers for Sydney, Los Angeles, New York, London, Tokyo and you, above a card for each city with its local time, offset and next sunrise or sunset. Sydney is marked Tomorrow."
                 loading="lazy">
               <span class="shot-zoom"><span class="msr" aria-hidden="true">open_in_full</span></span>
             </button>
@@ -187,28 +194,30 @@
           <div class="cbg" role="group" aria-label="Screenshot view">
             <button type="button" class="cbg-btn" aria-pressed="true" data-target="timer">Timer</button>
             <button type="button" class="cbg-btn" aria-pressed="false" data-target="focus">Focus</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="stats">Stats</button>
             <button type="button" class="cbg-btn" aria-pressed="false" data-target="countdown">Countdown</button>
+            <button type="button" class="cbg-btn" aria-pressed="false" data-target="world">World</button>
           </div>
         </div>
 
         <div class="mod-body">
           <div class="mod-tags">
-            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v0.1.0</span>
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.0.0</span>
           </div>
           <h2 class="mod-title" id="clock-title">Clock Popout</h2>
-          <p class="mod-desc">A calendar, timer, stopwatch and Pomodoro popout for the bar clock. While a timer runs,
-            the clock itself becomes the countdown.</p>
+          <p class="mod-desc">A popout for the bar clock with a calendar, timer, Focus (Pomodoro), stopwatch and world
+            clocks. While a timer runs, the clock itself becomes the countdown.</p>
 
           <div class="mod-actions">
             <a class="btn btn-filled btn-s"
-              href="https://github.com/ItsXyzzy/caelestia-clock-popout/releases/tag/v0.1.0" target="_blank"
-              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v0.1.0</a>
+              href="https://github.com/ItsXyzzy/caelestia-clock-popout/releases/tag/v1.0.0" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.0.0</a>
             <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/caelestia-clock-popout" target="_blank"
               rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
-        <ul class="features" aria-label="What's in v0.1.0">
+        <ul class="features" aria-label="What's in v1.0.0">
           <li class="feature reveal" style="--i:0">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />
@@ -230,13 +239,40 @@
           <li class="feature reveal" style="--i:2">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">insights</span></span>
+            <div>
+              <h3>Focus stats</h3>
+              <p>Your day streak, totals and the last seven days as a chart.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">do_not_disturb_on</span></span>
+            <div>
+              <h3>Do Not Disturb while you focus</h3>
+              <p>On for focus, off for breaks. It only turns off the DND it turned on.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">public</span></span>
+            <div>
+              <h3>World clocks</h3>
+              <p>Up to five cities on a daylight ribbon, each with its real next sunrise or sunset. Works offline.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:5">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
               </svg><span class="msr" aria-hidden="true">event</span></span>
             <div>
               <h3>Countdowns</h3>
               <p>Click any day on the calendar to start one.</p>
             </div>
           </li>
-          <li class="feature reveal" style="--i:3">
+          <li class="feature reveal" style="--i:6">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />
               </svg><span class="msr" aria-hidden="true">celebration</span></span>
@@ -245,7 +281,7 @@
               <p>Detected from your timezone.</p>
             </div>
           </li>
-          <li class="feature reveal" style="--i:4">
+          <li class="feature reveal" style="--i:7">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />
               </svg><span class="msr" aria-hidden="true">mouse</span></span>
@@ -254,13 +290,22 @@
               <p>Left side for minutes, right side for seconds.</p>
             </div>
           </li>
-          <li class="feature reveal" style="--i:5">
+          <li class="feature reveal" style="--i:8">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />
               </svg><span class="msr" aria-hidden="true">timer</span></span>
             <div>
-              <h3>Stopwatch with laps</h3>
-              <p>The fastest and slowest laps are highlighted.</p>
+              <h3>Stopwatch on the bar</h3>
+              <p>It fills up on the bar in your secondary colour, with laps and the fastest and slowest highlighted.</p>
+            </div>
+          </li>
+          <li class="feature reveal" style="--i:9">
+            <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
+                <path data-shape="cookie9" data-size="100" />
+              </svg><span class="msr" aria-hidden="true">keyboard</span></span>
+            <div>
+              <h3>Global shortcuts</h3>
+              <p>Bind keys in Hyprland to open any tab, or start and pause focus.</p>
             </div>
           </li>
         </ul>
@@ -399,7 +444,7 @@
 
         <div class="mod-body">
           <div class="mod-tags">
-            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.3.0</span>
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.3.1</span>
             <span class="tag">Works on desktop and laptop</span>
           </div>
           <h2 class="mod-title" id="perf-title">Performance Tab</h2>
@@ -409,14 +454,14 @@
 
           <div class="mod-actions">
             <a class="btn btn-filled btn-s"
-              href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab/releases/tag/v1.3.0" target="_blank"
-              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.3.0</a>
+              href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab/releases/tag/v1.3.1" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.3.1</a>
             <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Performance-Tab"
               target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
-        <ul class="features" aria-label="What's in v1.3.0">
+        <ul class="features" aria-label="What's in v1.3.1">
           <li class="feature reveal" style="--i:0">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />
@@ -482,7 +527,7 @@
 
         <div class="mod-body">
           <div class="mod-tags">
-            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.1.0</span>
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.1.1</span>
             <span class="tag">No extra network requests</span>
           </div>
           <h2 class="mod-title" id="weather-title">Hourly Weather</h2>
@@ -493,14 +538,14 @@
 
           <div class="mod-actions">
             <a class="btn btn-filled btn-s"
-              href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather/releases/tag/v1.1.0" target="_blank"
-              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.0</a>
+              href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather/releases/tag/v1.1.1" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.1</a>
             <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/Caelestia-Hourly-Weather"
               target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
-        <ul class="features" aria-label="What's in v1.1.0">
+        <ul class="features" aria-label="What's in v1.1.1">
           <li class="feature reveal" style="--i:0">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />
@@ -596,7 +641,7 @@
 
         <div class="mod-body">
           <div class="mod-tags">
-            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.1.0</span>
+            <span class="tag tag-primary"><span class="msr" aria-hidden="true">new_releases</span>v1.1.1</span>
             <span class="tag">Follows your colour scheme</span>
           </div>
           <h2 class="mod-title" id="battery-title">Material Battery</h2>
@@ -605,14 +650,14 @@
 
           <div class="mod-actions">
             <a class="btn btn-filled btn-s"
-              href="https://github.com/ItsXyzzy/caelestia-material-battery/releases/tag/v1.1.0" target="_blank"
-              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.0</a>
+              href="https://github.com/ItsXyzzy/caelestia-material-battery/releases/tag/v1.1.1" target="_blank"
+              rel="noopener"><span class="msr" aria-hidden="true">download</span>Get v1.1.1</a>
             <a class="btn btn-outlined btn-s" href="https://github.com/ItsXyzzy/caelestia-material-battery"
               target="_blank" rel="noopener"><span class="msr" aria-hidden="true">code</span>Repository</a>
           </div>
         </div>
 
-        <ul class="features" aria-label="What's in v1.1.0">
+        <ul class="features" aria-label="What's in v1.1.1">
           <li class="feature reveal" style="--i:0">
             <span class="feature-icon"><svg viewBox="0 0 100 100" aria-hidden="true">
                 <path data-shape="cookie9" data-size="100" />

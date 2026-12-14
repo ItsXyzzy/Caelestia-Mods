@@ -451,6 +451,11 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); overflow
 :root[data-theme="dark"] .hero-badge .msr { color: var(--primary); }
 @keyframes bob-badge { 50% { transform: translateY(-8px); } }
 .hero-badge { animation-name: bob-badge; }
+/* Sits above the badge: 40px badge + 12px gap */
+.hero-compat {
+  position: absolute; right: 2%; bottom: calc(8% + 52px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.16);
+}
 
 /* ==========================================================================
    Mod sections
@@ -541,6 +546,12 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); overflow
 /* Three buttons on a narrow phone: the filled colour alone marks the selection */
 @media (max-width: 419px) {
   .cbg:has(> :nth-child(3)) .cbg-btn[aria-pressed="true"]::after { display: none; }
+}
+/* Five buttons: sized to their labels, wrapping to a second row on phones */
+.cbg:has(> :nth-child(5)) { flex-wrap: wrap; gap: 8px; }
+.cbg:has(> :nth-child(5)) .cbg-btn { flex-basis: auto; padding: 0 12px; }
+@media (max-width: 599px) {
+  .cbg:has(> :nth-child(5)) .cbg-btn[aria-pressed="true"]::after { display: none; }
 }
 .cbg-btn[aria-pressed="true"] {
   background: var(--secondary); color: var(--on-secondary);
